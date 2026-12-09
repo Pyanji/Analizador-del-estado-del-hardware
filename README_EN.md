@@ -9,6 +9,7 @@ A free, experimental tool for reading CSV files exported by HWiNFO and summarizi
 - Summarizes processor, graphics card, temperature, and memory data when those readings are present in the capture.
 - Records spikes in frame-time measurements. A measured spike does not necessarily mean the player noticed a pause.
 - Generates reports alongside the analyzed CSV.
+<img width="615" height="1361" alt="Data_Provenance_FO76" src="https://github.com/user-attachments/assets/cc78f5b8-ef04-40fb-b8a7-7c3f7cecc201" />
 
 The report describes available data; it does not identify the cause of an issue on its own. Read the [usage and privacy disclaimer](DISCLAIMER_EN.md) before sharing captures or reports.
 
