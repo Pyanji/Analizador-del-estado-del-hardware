@@ -1,4 +1,3 @@
-
 Hardware Health Analyzer
 
 Free, experimental tool for reading CSV files exported by HWiNFO and creating a summary of hardware measurements during a gaming session.
@@ -13,8 +12,7 @@ The report describes available data; it does not by itself identify the cause of
 Language Support (HWiNFO64 & Reports):
 The analyzer automatically recognizes sensor names exported by HWiNFO64 in both English and Spanish, without needing to change the software's language settings. It also generates reports in Spanish (default, --lang es) and English (--lang en or via Drag_Here_EN.bat).
 
-<img width="1350" height="1091" alt="Informe_Diagnostico" src="https://github.com" />
-
+<img width="615" height="1361" alt="Provenance_Transiciones" src="https://github.com/user-attachments/assets/8bf536c0-ee68-4bfe-9fbd-cf191f14696a" />
 Download for Windows
 
 In Releases, you will find two options:
