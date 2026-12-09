@@ -13,8 +13,6 @@ El informe describe datos disponibles; no identifica por sí solo la causa de un
 Compatibilidad de idioma (HWiNFO64 e informes):
 El analizador reconoce automáticamente los nombres de sensores exportados por HWiNFO64 tanto en español como en inglés, sin necesidad de cambiar la configuración de idioma del programa. Además, genera los informes tanto en español (por defecto, --lang es) como en inglés (--lang en o mediante Drag_Here_EN.bat).
 
-<img width="1350" height="1091" alt="Informe_Diagnostico" src="https://github.com" />
-
 Descargar en Windows
 
 En Releases encontrarás dos opciones:
