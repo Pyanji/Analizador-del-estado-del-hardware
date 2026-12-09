@@ -1,0 +1,92 @@
+# 05 - Motor de Evidencias
+
+## 1. Propósito
+
+El Motor de Evidencias transforma información disponible y relevante en evidencias objetivas que puedan utilizarse posteriormente para formular y evaluar hipótesis.
+
+## 2. Definición de evidencia
+
+Una evidencia es información objetiva, verificable y trazable que respalda o refuta una hipótesis.
+
+Una observación no se convierte automáticamente en evidencia.
+
+Debe existir una relación explícita entre la información observada y el razonamiento posterior.
+
+## 3. Fuentes
+
+Las evidencias podrán derivarse de:
+
+* información primaria;
+* información derivada;
+* estadísticas;
+* relaciones objetivas entre métricas;
+* comportamiento temporal.
+
+## 4. Aplicabilidad
+
+El Motor de Evidencias deberá respetar el Perfil de Carga.
+
+Una métrica no aplicable no deberá utilizarse para generar evidencias relacionadas con esa métrica.
+
+## 5. Dato presente frente a dato aplicable
+
+La existencia física de una columna no implica que su contenido sea relevante para el diagnóstico.
+
+Por tanto:
+
+dato presente ≠ métrica aplicable.
+
+Y:
+
+métrica aplicable ≠ evidencia de problema.
+
+## 6. Evidencia positiva
+
+Una evidencia positiva proporciona información que respalda una hipótesis.
+
+## 7. Evidencia negativa
+
+Una evidencia negativa proporciona información que contradice una hipótesis o reduce su plausibilidad.
+
+La ausencia de evidencia no equivale automáticamente a evidencia negativa.
+
+## 8. Evidencia insuficiente
+
+Cuando los datos disponibles no permitan respaldar o refutar suficientemente una hipótesis, el sistema deberá conservar la insuficiencia como resultado válido.
+
+## 9. Trazabilidad
+
+Toda evidencia deberá poder relacionarse con:
+
+* la métrica o métricas de origen;
+* el cálculo utilizado;
+* el contexto de carga;
+* la sesión analizada.
+
+## 10. Independencia
+
+El Motor de Evidencias no deberá formular hipótesis ni establecer diagnósticos.
+
+Su función termina con la producción de evidencias.
+
+## 11. Consistencia
+
+Las mismas condiciones de entrada y las mismas reglas deberán producir evidencias equivalentes.
+
+## 12. No inferencia
+
+El Motor de Evidencias no deberá introducir explicaciones causales que no estén contenidas en las reglas del modelo.
+
+## 13. Presentación de evidencias
+
+Las evidencias deberán conservar suficiente información para que las fases posteriores puedan evaluar su importancia.
+
+## 14. Regla de aplicabilidad contextual
+
+Una evidencia deberá considerarse válida únicamente dentro del contexto en el que la métrica resulta aplicable.
+
+El mismo dato físico puede existir en diferentes tipos de sesiones sin tener el mismo valor diagnóstico.
+
+## 15. Resultado
+
+El Motor de Evidencias produce un conjunto estructurado de evidencias preparado para la generación de hipótesis.

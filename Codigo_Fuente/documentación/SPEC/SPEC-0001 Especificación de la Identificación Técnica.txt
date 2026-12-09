@@ -1,0 +1,233 @@
+# SPEC-0001 - Especificación de la Identificación Técnica
+
+## Estado
+
+Borrador.
+
+---
+
+# 1. Objetivo
+
+Definir el comportamiento del componente de Identificación Técnica, responsable de identificar técnicamente la Información Primaria obtenida directamente de las fuentes de información del sistema.
+
+Este componente no realiza inferencias, diagnósticos ni valoraciones sobre el estado del sistema.
+
+---
+
+# 2. Alcance
+
+La Identificación Técnica constituye la segunda fase del Modelo de Razonamiento.
+
+Su responsabilidad consiste exclusivamente en reconocer y clasificar la información recibida para convertirla en información técnicamente identificada.
+
+---
+
+# 3. Relación con la arquitectura
+
+Este componente está definido en:
+
+* DEC-0002 – Arquitectura del Modelo de Razonamiento.
+
+La presente especificación desarrolla el comportamiento del componente sin modificar su responsabilidad arquitectónica.
+
+---
+
+# 4. Entradas
+
+La entrada del componente es la Información Primaria obtenida directamente de las fuentes de información del sistema.
+
+La Información Primaria podrá contener, entre otros elementos:
+
+* valores;
+* unidades;
+* identificadores de componentes o dispositivos;
+* propiedades técnicas expuestas por el sistema;
+* información de configuración;
+* estados de disponibilidad o resolución proporcionados por la fuente;
+* información de procedencia de los datos;
+* cualquier otra información obtenida directamente de las fuentes de datos.
+
+La Información Primaria se considera objetiva y no interpretada.
+
+La Información Primaria deberá conservar el significado y la procedencia proporcionados por las fuentes de información utilizadas para su obtención.
+
+---
+
+# 5. Contrato de entrada
+
+La Información Primaria recibida deberá conservarse íntegramente durante todo el proceso de identificación.
+
+El componente utilizará exclusivamente la Información Primaria recibida como entrada.
+
+El componente no modificará, eliminará ni reinterpretará la Información Primaria.
+
+Toda la información utilizada por el componente deberá proceder exclusivamente de la Información Primaria proporcionada como entrada.
+
+Cuando la Información Primaria contenga datos procedentes de distintas fuentes, cada dato deberá conservar su procedencia y no deberá presumirse que dos datos representan la misma magnitud únicamente por referirse al mismo componente técnico.
+
+---
+
+# 6. Salidas
+
+La salida del componente es la Información Técnicamente Identificada.
+
+La Información Técnicamente Identificada representa el resultado del proceso de identificación técnica aplicado a la Información Primaria.
+
+Constituye la entrada del componente Información Derivada definido en la SPEC-0002.
+
+---
+
+# 7. Contrato de salida
+
+Toda Información Técnicamente Identificada deberá cumplir las siguientes condiciones:
+
+- conservar el valor original recibido;
+- identificar el componente técnico al que pertenece;
+- identificar la magnitud representada;
+- identificar la unidad de medida cuando la magnitud la requiera;
+- identificar la naturaleza del dato;
+- identificar la fuente de origen cuando dicha información forme parte de la Información Primaria;
+- mantener la trazabilidad respecto a la Información Primaria.
+
+La implementación podrá incorporar información adicional siempre que:
+
+- no modifique la información original;
+- no altere el significado del dato;
+- no contradiga la presente especificación.
+
+---
+
+# 8. Responsabilidades
+
+El componente deberá:
+
+* identificar la naturaleza técnica de cada dato recibido;
+* asociar cada dato con el componente correspondiente;
+* reconocer la magnitud representada;
+* identificar la unidad de medida cuando proceda;
+* preservar el valor original recibido;
+* garantizar el cumplimiento del contrato de salida.
+
+El componente no modificará el significado del dato.
+
+---
+
+# 9. Reglas de funcionamiento
+
+La Identificación Técnica deberá aplicar criterios homogéneos durante todo el proceso de identificación.
+
+Una misma entrada deberá producir siempre la misma identificación técnica.
+
+Las identificaciones deberán ser consistentes dentro de todo el proyecto.
+
+---
+
+# 9.1 Distinción entre magnitudes técnicamente diferentes
+
+La Identificación Técnica no deberá fusionar ni intercambiar magnitudes distintas aunque pertenezcan al mismo componente técnico o presenten nombres similares.
+
+Como regla general, la unidad, la definición de la magnitud y la procedencia del dato forman parte de su significado técnico.
+
+En particular, deberán mantenerse diferenciadas, cuando estén presentes en la Información Primaria:
+
+* `CPU_USAGE` (%) y `CPU_BUSY` (ms);
+* `GPU_USAGE` (%) y `GPU_BUSY` (ms);
+* `GPU_CLOCK` (MHz) y `GPU_EFFECTIVE_CLOCK` (MHz);
+* `GPU_HOTSPOT_TEMP` (°C) y `GPU_HOTSPOT_THERMAL_LIMIT_USAGE` (%);
+* temperaturas observadas y límites térmicos de referencia;
+* `RAM_USED` y `RAM_CAPACITY`;
+* `VRAM_USED` y `VRAM_CAPACITY`.
+
+La existencia de un sensor que contenga en su nombre términos como “límite térmico” no autoriza a identificarlo como el parámetro de referencia térmico correspondiente si su magnitud, unidad o significado técnico son diferentes.
+
+Los parámetros de referencia dependientes del hardware se resolverán conforme a SPEC-0009 y no deberán obtenerse por sustitución de sensores de telemetría que expresen otra magnitud.
+
+Cuando la Información Primaria contenga varias magnitudes temporales relacionadas con la presentación de frames, no deberán fusionarse por similitud de nombre.
+
+La magnitud canónica `FRAME_TIME` deberá corresponder a `Frame Time Presented (avg) [ms]` cuando dicha magnitud esté disponible y haya sido identificada de forma unívoca. Otras magnitudes temporales deberán conservar su propia identificación técnica hasta que una especificación determine expresamente su utilización.
+
+Un valor numéricamente válido no deberá considerarse inválido ni eliminarse únicamente por superar un umbral absoluto arbitrario. Los valores extremos deberán conservarse para su tratamiento posterior mientras cumplan las condiciones de validez de la Información Primaria.
+
+---
+
+# 10. Invariantes
+
+Durante toda la ejecución del componente deberán cumplirse las siguientes propiedades:
+
+- el valor original del dato nunca será modificado;
+- la Información Primaria permanecerá íntegra;
+- la identificación nunca alterará el significado del dato;
+- toda identificación será trazable hasta la Información Primaria;
+- una misma entrada producirá siempre la misma identificación;
+- el componente nunca generará conocimiento derivado;
+- el componente nunca emitirá valoraciones sobre el estado del sistema.
+
+---
+
+# 11. Restricciones
+
+El componente no deberá:
+
+* generar evidencias;
+* generar hipótesis;
+* realizar diagnósticos;
+* establecer relaciones causales;
+* emitir recomendaciones;
+* valorar si un dato es correcto, incorrecto, normal o anómalo.
+
+Cualquier comportamiento de este tipo pertenece a componentes posteriores del Modelo de Razonamiento.
+
+---
+
+# 12. Errores y situaciones excepcionales
+
+Cuando una entrada no pueda identificarse de forma unívoca, el componente deberá dejar constancia de dicha situación para su tratamiento posterior.
+
+La ausencia de identificación no implica que el dato sea incorrecto.
+
+La ausencia de un valor, la imposibilidad de interpretarlo o la existencia de un valor especial proporcionado por la fuente deberán conservarse como condiciones de la Información Primaria y no deberán transformarse en inferencias durante la Identificación Técnica.
+
+La imposibilidad de identificar o interpretar un dato no autoriza al componente a sustituirlo mediante un valor supuesto, estimado o arbitrario.
+
+---
+
+# 13. Propiedades
+
+La Identificación Técnica deberá cumplir las siguientes propiedades:
+
+* determinista;
+* consistente;
+* objetiva;
+* reproducible;
+* trazable;
+* independiente del componente que posteriormente utilice la información.
+
+---
+
+# 14. Criterios de validación
+
+La especificación se considerará cumplida cuando:
+
+* toda la información primaria susceptible de identificación quede correctamente clasificada;
+* una misma entrada produzca siempre la misma identificación;
+* no se introduzcan inferencias durante el proceso;
+* la salida preserve íntegramente la información original;
+* toda la salida deberá cumplir el contrato definido para la Información Técnicamente Identificada.
+
+---
+
+# 15. Observaciones
+
+La Identificación Técnica constituye un proceso de clasificación técnica.
+
+Su finalidad es preparar la información para las fases posteriores del Modelo de Razonamiento, sin alterar su significado ni incorporar conocimiento derivado.
+
+---
+
+# 16. Documentos relacionados
+
+* DEC-0002 – Arquitectura del Modelo de Razonamiento.
+* DEC-0003 – Definición Formal de los Conceptos Arquitectónicos.
+* SPEC-0000 – Metodología de las Especificaciones.
+* SPEC-0002 – Información Derivada
+* SPEC-0009 – Parámetros de Referencia y Configuración del Analizador.

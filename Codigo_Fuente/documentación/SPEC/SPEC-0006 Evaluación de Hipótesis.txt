@@ -1,0 +1,376 @@
+# SPEC-0006 - Evaluación de Hipótesis
+
+## Estado
+
+Borrador.
+
+---
+
+# 1. Objetivo
+
+Definir las reglas mediante las cuales el sistema determina el grado
+de respaldo, contradicción o falta de información de cada Hipótesis
+a partir de las Evidencias disponibles y del contexto aplicable.
+
+La Evaluación de Hipótesis constituye una fase independiente del
+Diagnóstico.
+
+---
+
+# 2. Alcance
+
+Esta especificación define:
+
+* los estados posibles de una Hipótesis evaluada;
+* las condiciones de aplicabilidad;
+* las condiciones de no evaluabilidad;
+* los criterios generales de respaldo;
+* los criterios generales de respaldo parcial;
+* los criterios generales de contradicción;
+* el tratamiento de evidencias favorables y desfavorables;
+* la conservación de la trazabilidad del resultado.
+
+Esta especificación no genera Hipótesis.
+
+Esta especificación no genera Diagnósticos.
+
+Esta especificación no genera Recomendaciones.
+
+---
+
+# 3. Relación con la arquitectura
+
+La Evaluación de Hipótesis corresponde a la fase de Evaluación de
+Hipótesis del Modelo de Razonamiento definido en DEC-0002.
+
+Las entradas de esta fase son:
+
+* las Hipótesis generadas conforme a SPEC-0004 y estructuradas conforme a
+  SPEC-0005;
+* las Evidencias disponibles para la evaluación, generadas conforme a
+  SPEC-0003;
+* los Parámetros Resueltos requeridos por las reglas específicas de evaluación,
+conforme a SPEC-0009, independientemente de los parámetros conservados en el 
+contexto_formulacion de la Hipótesis.
+
+La Información Derivada no seleccionada como Evidencia podrá permanecer
+disponible como información de contexto, conforme a SPEC-0003, pero no
+constituirá por sí misma una Evidencia ni podrá utilizarse para respaldar
+o contradecir una Hipótesis.
+
+El `contexto_formulacion` contenido en cada Hipótesis forma parte de su
+trazabilidad inmutable y podrá utilizarse para interpretar las
+condiciones existentes en el momento de su generación.
+
+La salida de esta fase consiste en el resultado de evaluación asociado a
+cada Hipótesis, conservando la identidad y el contenido de la Hipótesis
+original, para su posterior utilización por la fase de Diagnóstico.
+
+## 3.1 Contrato de salida de la Evaluación
+
+El resultado de la Evaluación de una Hipótesis constituirá una instancia formal de Hipótesis Evaluada asociada a la Hipótesis original.
+
+Toda Hipótesis Evaluada deberá conservar, como mínimo:
+
+* referencia unívoca a la Hipótesis original;
+* estado de evaluación;
+* justificación del resultado;
+* identificación de las Evidencias utilizadas y su función evaluativa, cuando proceda;
+* identificación de las reglas de evaluación aplicadas, incluyendo su identificador y versión;
+* identificación de los Parámetros utilizados, junto con su valor efectivo y estado de resolución cuando resulten relevantes;
+* trazabilidad necesaria para reproducir el resultado de evaluación.
+
+La Hipótesis original permanecerá inmutable.
+
+El resultado de evaluación constituye información asociada a la Hipótesis y no una modificación de la entidad definida en SPEC-0005.
+
+---
+
+# 4. Estados de evaluación
+
+Una Hipótesis podrá quedar en uno de los siguientes estados:
+
+* RESPALDADA;
+* PARCIALMENTE_RESPALDADA;
+* CONTRADICHA;
+* NO_EVALUABLE;
+* INSUFICIENTEMENTE_SUSTENTADA.
+
+Cada estado deberá estar acompañado de una justificación trazable.
+
+---
+
+# 5. Aplicabilidad
+
+Una Evidencia sólo podrá utilizarse para respaldar, contradecir o evaluar una Hipótesis cuando resulte aplicable al contexto del análisis.
+
+La aplicabilidad deberá estar determinada por información contextual formalizada y disponible para esta fase.
+
+Cuando una Evidencia necesaria para una Hipótesis haya sido declarada no aplicable, dicha Evidencia no podrá utilizarse como evidencia favorable ni desfavorable para respaldar o contradecir la Hipótesis.
+
+La ausencia de aplicabilidad de una Evidencia no podrá interpretarse por sí misma como evidencia favorable ni desfavorable.
+
+La determinación de aplicabilidad deberá realizarse mediante reglas o información contextual formalizada y trazable. La Evaluación no podrá inferir por cuenta propia la aplicabilidad de una Evidencia a partir de Información Primaria o Información Derivada no formalizada.
+
+---
+
+# 6. No evaluabilidad
+
+Una Hipótesis deberá quedar como NO_EVALUABLE cuando la información
+necesaria para realizar su evaluación no esté disponible o cuando
+una condición necesaria para evaluarla no pueda determinarse.
+
+La causa de la no evaluabilidad deberá registrarse explícitamente.
+
+La no evaluabilidad no constituye respaldo ni contradicción.
+
+Cuando una regla de evaluación requiera un Parámetro de Referencia cuyo
+estado sea NO_RESUELTO, la condición que dependa de dicho parámetro no
+podrá evaluarse.
+
+Si la resolución del parámetro resulta necesaria para determinar el
+resultado de la evaluación, la Hipótesis deberá quedar en estado
+NO_EVALUABLE.
+
+Un Parámetro NO_RESUELTO no podrá ser sustituido por un valor supuesto,
+estimado o por defecto salvo que dicha sustitución esté expresamente
+definida por SPEC-0009.
+
+---
+
+# 7. Balance probatorio
+
+La evaluación deberá considerar conjuntamente:
+
+* evidencias favorables;
+* evidencias desfavorables;
+* disponibilidad o ausencia de información necesaria para ejecutar las reglas de evaluación;
+* consistencia entre las evidencias;
+* aplicabilidad de las Evidencias utilizadas.
+
+Ninguna evidencia aislada deberá interpretarse como un diagnóstico.
+
+Cuando existan simultáneamente Evidencias favorables y desfavorables,
+la evaluación deberá aplicar las reglas específicas correspondientes a la
+Hipótesis y determinar explícitamente su efecto sobre el resultado.
+
+La existencia simultánea de Evidencias favorables y desfavorables no
+podrá resolverse mediante una ponderación implícita o arbitraria.
+
+Cuando las reglas aplicables no permitan determinar de forma reproducible
+qué resultado corresponde, la Hipótesis deberá quedar como
+INSUFICIENTEMENTE_SUSTENTADA o NO_EVALUABLE, según corresponda a la
+disponibilidad de la información necesaria.
+
+---
+
+# 8. Respaldo
+
+Una Hipótesis podrá quedar como RESPALDADA únicamente cuando las
+Evidencias disponibles satisfagan los criterios de evaluación definidos
+para dicha Hipótesis y no exista una Evidencia válida y aplicable que
+satisfaga las condiciones de contradicción definidas para dicha Hipótesis.
+
+Los criterios concretos de respaldo podrán depender del tipo de
+Hipótesis y deberán estar definidos explícitamente.
+
+---
+
+# 9. Respaldo parcial
+
+Una Hipótesis podrá quedar como PARCIALMENTE_RESPALDADA cuando existan
+Evidencias válidas y aplicables que satisfagan las condiciones de respaldo
+parcial definidas para dicha Hipótesis, pero no se satisfagan las condiciones
+necesarias para establecer RESPALDADA.
+
+El respaldo parcial deberá indicar qué Evidencias favorecen la Hipótesis
+y qué condición necesaria para alcanzar RESPALDADA no ha podido establecerse.
+
+---
+
+# 10. Contradicción
+
+Una Hipótesis podrá quedar como CONTRADICHA cuando existan Evidencias
+válidas y aplicables que satisfagan las condiciones de contradicción
+definidas para dicha Hipótesis.
+
+La justificación deberá identificar las Evidencias que sustentan la contradicción.
+
+---
+
+# 11. Insuficientemente sustentada
+
+Una Hipótesis deberá quedar como INSUFICIENTEMENTE_SUSTENTADA cuando 
+existan evidencias válidas y aplicables relacionadas con la Hipótesis,
+pero ninguna de las condiciones definidas para RESPALDADA, PARCIALMENTE_RESPALDADA
+o CONTRADICHA pueda establecerse.
+
+Este estado representa una situación de información insuficiente para
+determinar un resultado evaluativo más fuerte.
+
+## 11.1 Precedencia de los estados de evaluación
+
+Los estados de evaluación deberán determinarse aplicando las condiciones definidas para cada estado y, cuando exista solapamiento entre varias condiciones, aplicando la siguiente precedencia:
+
+NO_EVALUABLE, cuando una condición necesaria para realizar válidamente la evaluación no pueda determinarse.
+CONTRADICHA, cuando existan Evidencias válidas y aplicables que satisfagan las condiciones de contradicción definidas para la Hipótesis.
+RESPALDADA, cuando se satisfagan las condiciones de respaldo y no exista una contradicción aplicable.
+PARCIALMENTE_RESPALDADA, cuando se satisfagan las condiciones de respaldo parcial, pero no las condiciones de RESPALDADA.
+INSUFICIENTEMENTE_SUSTENTADA, cuando existan Evidencias válidas y aplicables relacionadas con la Hipótesis, pero no pueda establecerse ninguno de los estados anteriores.
+
+NO_EVALUABLE tendrá precedencia únicamente cuando la imposibilidad de determinar una condición necesaria impida realizar válidamente la evaluación. La mera ausencia de información que no resulte necesaria para la regla aplicable no podrá producir NO_EVALUABLE.
+
+Cuando una condición de contradicción pueda determinarse de forma válida mediante Evidencias válidas y aplicables sin necesidad de resolver un Parámetro requerido únicamente para evaluar condiciones alternativas de respaldo, el estado CONTRADICHA podrá determinarse sin que dicho Parámetro impida la evaluación de la contradicción.
+
+Cuando un Parámetro NO_RESUELTO sea necesario para determinar la existencia o inexistencia de una condición de contradicción, dicho Parámetro se considerará necesario para la evaluación y, si su ausencia impide determinar el resultado, la Hipótesis deberá quedar como NO_EVALUABLE.
+
+La misma regla se aplicará a cualquier otra condición necesaria cuyo resultado dependa de un Parámetro no resuelto.
+
+---
+
+# 12. Contexto de Evaluación
+
+El contexto utilizado durante la evaluación deberá estar formalizado
+mediante información disponible y trazable dentro del Modelo de
+Razonamiento.
+
+Cuando una condición contextual sea necesaria para determinar la aplicabilidad de una Evidencia o de una regla de evaluación, dicha condición deberá estar disponible mediante información contextual formalizada y trazable.
+
+El contexto, por sí solo, no constituye prueba de causalidad de una
+Hipótesis.
+
+Toda conclusión evaluativa deberá sustentarse en las Evidencias y reglas
+de evaluación aplicables.
+
+---
+
+# 13. Reglas específicas de evaluación
+
+Las reglas específicas de evaluación deberán definirse en función del
+tipo de Hipótesis establecido en la SPEC-0004.
+
+Cada regla deberá identificar como mínimo:
+
+* un identificador único y una versión de la regla;
+* el tipo de Hipótesis al que resulta aplicable;
+* las Evidencias requeridas;
+* los Parámetros de Referencia requeridos;
+* las condiciones favorables;
+* las condiciones desfavorables;
+* las condiciones de contradicción;
+* las condiciones de información insuficiente;
+* el resultado evaluativo correspondiente a cada condición.
+
+Los valores numéricos utilizados por las reglas deberán proceder de
+Parámetros de Referencia definidos y resueltos conforme a SPEC-0009 y no
+deberán duplicarse arbitrariamente dentro de la lógica de evaluación.
+
+Las reglas de evaluación no podrán acceder directamente a Información
+Primaria ni a Información Derivada que no haya sido formalizada como
+Evidencia.
+
+---
+
+# 14. Trazabilidad
+
+Toda Hipótesis evaluada deberá conservar la relación:
+
+Hipótesis
+    →
+Evidencias utilizadas
+    →
+Reglas aplicadas (id_regla + version_regla)
+    →
+Parámetros utilizados
+    →
+Resultado de evaluación
+    →
+Justificación
+
+Las Evidencias utilizadas deberán poder identificarse de forma unívoca.
+
+Los Parámetros utilizados deberán poder identificarse junto con su valor
+efectivo y estado de resolución cuando resulten relevantes para el
+resultado.
+
+La identificación y versión de cada regla aplicada deberán conservarse
+para permitir la reproducción posterior de la evaluación.
+
+---
+
+# 15. Independencia semántica
+
+La Evaluación no deberá modificar el significado de la Hipótesis.
+
+La Evaluación únicamente determinará el grado de respaldo disponible
+conforme a las reglas definidas.
+
+Una Hipótesis evaluada como RESPALDADA no constituye por sí misma un
+Diagnóstico.
+
+La evaluación no modificará ningún campo de la entidad Hipótesis definida
+en SPEC-0005. El resultado evaluativo constituirá información asociada a
+la Hipótesis y no una modificación de su identidad, proposición, sujeto,
+tipo, evidencias de origen o contexto de formulación.
+
+---
+
+# 16. Restricciones
+
+La Evaluación de Hipótesis:
+
+* no genera nuevas Hipótesis;
+* no modifica las Evidencias;
+* no genera Diagnósticos;
+* no genera Recomendaciones;
+* no determina prioridades;
+* no introduce parámetros no definidos por el sistema;
+* no sustituye información ausente mediante inferencias no justificadas.
+
+---
+
+# 17. Criterios de validación
+
+La especificación se considerará cumplida cuando:
+
+* todas las Hipótesis evaluadas tengan uno de los estados permitidos;
+* toda decisión de evaluación disponga de una justificación;
+* las Evidencias declaradas no aplicables no proporcionen respaldo ni contradicción;
+* la no evaluabilidad indique explícitamente su causa;
+* las Evidencias utilizadas sean trazables;
+* los parámetros utilizados procedan de SPEC-0009;
+* las reglas específicas puedan reproducirse con los mismos datos de
+  entrada;
+* ninguna evaluación produzca directamente un Diagnóstico o una
+  Recomendación.
+
+---
+
+# 18. Documentos relacionados
+
+* DEC-0000 - Axiomas del Proyecto.
+* DEC-0001 - Arquitectura Dirigida por Especificaciones.
+* DEC-0002 - Arquitectura del Modelo de Razonamiento.
+* SPEC-0000 - Metodología de las Especificaciones.
+* SPEC-0001 - Especificación de la Identificación Técnica.
+* SPEC-0002 - Especificación de la Información Derivada.
+* SPEC-0003 - Especificación de las Evidencias.
+* SPEC-0004 - Generación de Hipótesis.
+* SPEC-0005 - Especificación de Hipótesis.
+* SPEC-0009 - Parámetros de Referencia y Configuración del Analizador.
+
+# 19. Reglas de evaluación implementadas
+
+El catálogo de reglas es `metrics/rule_catalog.py`; `metrics/evaluation.py`
+aplica las evaluaciones y la política de cobertura. R-0001 se respalda cuando
+VRAM P95 >= capacidad −50 MB; R-0002 cuando RAM máxima >= capacidad −50 MB;
+R-0003 y R-0005 cuando se alcanza un límite térmico GPU/CPU resuelto (solo
+observación); R-0004, R-0006 y R-0007 ante P95 de ocupación >=95 %; R-0008 ante
+uso máximo del compromiso >=95 %; R-0009 ante al menos una muestra válida
+PROCHOT activa; R-0010 ante VRAM máxima >= capacidad −50 MB.
+
+Para modos `capacidad`, `limite_termico_gpu`, `limite_termico_cpu`,
+`ocupacion_p95` y `observacion_umbral`, la evidencia de origen estadístico debe
+incluir recuentos válidos y totales y cubrir todas las muestras del periodo.
+Una serie parcial, recuentos inválidos o cobertura no verificable producen
+`NO_EVALUABLE`, no `CONTRADICHA`. No se establece un porcentaje mínimo común.

@@ -1,0 +1,301 @@
+# SPEC-0002 - Especificación de la Información Derivada
+
+## Estado
+
+Borrador.
+
+---
+
+# 1. Objetivo
+
+Definir el comportamiento del componente encargado de generar Información Derivada a partir de la Información Técnicamente Identificada.
+
+La Información Derivada constituye el primer nivel de información obtenido mediante transformaciones objetivas de la información disponible, sin que ello implique todavía la generación de evidencias, hipótesis o diagnósticos.
+
+---
+
+# 2. Alcance
+
+Este componente transforma Información Técnicamente Identificada en nueva Información Derivada mediante cálculos, relaciones objetivas y agregaciones definidas por el sistema.
+
+Su responsabilidad finaliza con la generación de Información Derivada.
+
+---
+
+# 3. Relación con la arquitectura
+
+Este componente está definido en:
+
+* DEC-0002 – Arquitectura del Modelo de Razonamiento.
+
+La presente especificación desarrolla exclusivamente el comportamiento del componente sin modificar su responsabilidad arquitectónica.
+
+---
+
+# 4. Entradas
+
+La entrada del componente es la Información Técnicamente Identificada.
+
+Cada elemento de entrada deberá cumplir el contrato definido en la SPEC-0001.
+
+---
+
+# 5. Contrato de entrada
+
+El componente utilizará como entradas de transformación la Información Técnicamente Identificada recibida y, cuando una transformación lo requiera, los Parámetros Resueltos proporcionados conforme a SPEC-0009.
+
+La información de entrada permanecerá íntegra durante todo el proceso de transformación.
+
+El componente no modificará la Información Técnicamente Identificada utilizada para generar Información Derivada.
+
+---
+
+# 6. Salidas
+
+La salida del componente es la Información Derivada.
+
+La Información Derivada representa nueva información obtenida mediante transformaciones objetivas realizadas sobre una o varias Informaciones Técnicamente Identificadas.
+
+---
+
+# 7. Contrato de salida
+
+Toda Información Derivada deberá cumplir las siguientes condiciones:
+
+* derivarse exclusivamente de Información Técnicamente Identificada;
+* poder trazarse hasta toda la información utilizada para generarla;
+* poder reconstruirse a partir de dicha información;
+* ser reproducible para una misma entrada;
+* representar únicamente resultados obtenidos mediante reglas definidas por el sistema.
+
+La implementación podrá incorporar información adicional siempre que:
+
+* no modifique la Información Derivada definida por esta especificación;
+* no altere su significado;
+* no contradiga la presente especificación.
+
+---
+
+# 8. Responsabilidades
+
+El componente deberá:
+
+* generar nueva Información Derivada;
+* realizar cálculos definidos por el sistema;
+* obtener relaciones objetivas, deterministas y verificables entre datos;
+* realizar agregaciones definidas por el sistema;
+* conservar la trazabilidad respecto a toda la información utilizada;
+* garantizar el cumplimiento del contrato de salida.
+
+---
+
+# 9. Reglas de funcionamiento
+
+Toda Información Derivada deberá obtenerse exclusivamente mediante reglas previamente definidas.
+
+Las transformaciones deberán ser deterministas.
+
+Una misma entrada deberá producir siempre la misma Información Derivada.
+
+---
+
+# 10. Invariantes
+
+Durante toda la ejecución del componente deberán cumplirse las siguientes propiedades:
+
+* la Información Técnicamente Identificada nunca será modificada;
+* toda Información Derivada conservará su trazabilidad;
+* toda Información Derivada podrá reconstruirse a partir de la información utilizada para generarla;
+* una misma entrada producirá siempre la misma Información Derivada;
+* el componente nunca generará Evidencias;
+* el componente nunca generará inferencias;
+* el componente nunca generará Hipótesis;
+* el componente nunca emitirá Diagnósticos.
+
+---
+
+# 11. Restricciones
+
+El componente no deberá:
+
+* determinar la relevancia técnica de la información;
+* generar Evidencias;
+* formular Hipótesis;
+* realizar inferencias causales;
+* emitir Diagnósticos;
+* generar Recomendaciones.
+
+La Información Derivada no constituye una Evidencia.
+
+---
+
+# 12. Errores y situaciones excepcionales
+
+Cuando no exista información suficiente para generar una determinada Información Derivada, el componente no deberá producir resultados parciales que puedan inducir a interpretaciones incorrectas.
+
+La ausencia de Información Derivada no implica necesariamente un problema en la Información Primaria ni en las condiciones necesarias para realizar la transformación.
+
+---
+
+# 13. Propiedades
+
+La Información Derivada deberá ser:
+
+* determinista;
+* consistente;
+* reproducible;
+* objetiva;
+* trazable.
+
+---
+
+# 14. Criterios de validación
+
+La especificación se considerará cumplida cuando:
+
+* toda Información Derivada pueda reconstruirse a partir de la Información Técnicamente Identificada utilizada;
+* las transformaciones sean reproducibles;
+* toda la salida cumpla el contrato definido para la Información Derivada;
+* no se introduzca conocimiento derivado durante el proceso.
+
+---
+
+# 15. Observaciones
+
+La Información Derivada constituye una etapa intermedia del Modelo de Razonamiento.
+
+Su finalidad es enriquecer objetivamente la información disponible antes de que el sistema determine qué elementos poseen la relevancia necesaria para convertirse en Evidencias.
+
+---
+
+# 16. Documentos relacionados
+
+* DEC-0002 – Arquitectura del Modelo de Razonamiento.
+* DEC-0003 – Definición Formal de los Conceptos Arquitectónicos.
+* SPEC-0000 – Metodología de las Especificaciones.
+* SPEC-0001 – Especificación de la Identificación Técnica.
+
+---
+
+# 17. Parámetros de referencia
+
+Las transformaciones definidas en esta especificación podrán utilizar parámetros establecidos en SPEC-0009 - Parámetros de Referencia y Configuración del Analizador
+
+Los parámetros utilizados deberán estar identificados de forma explícita y conservar su trazabilidad hasta la configuración correspondiente.
+
+La utilización de un parámetro no implica por sí misma una interpretación sobre el estado del sistema.
+
+Cuando una transformación requiera un Parámetro de Referencia definido en SPEC-0009, dicho parámetro deberá encontrarse en estado RESUELTO antes de ejecutar la transformación.
+
+Un parámetro en estado NO_RESUELTO o NO_APLICABLE no podrá utilizarse para producir una métrica cuyo cálculo requiera su valor.
+
+No podrán utilizarse valores sustitutos, supuestos o arbitrarios para completar un parámetro requerido.
+
+La utilización de un Parámetro Resuelto no implica una interpretación sobre el estado del sistema ni modifica la responsabilidad del componente, que continuará limitada a la transformación objetiva definida.
+
+---
+
+# 18. Métricas derivadas de rendimiento
+
+El analizador no calcula métricas respecto a un `FPS_TARGET` ni a un
+`FPS_LIMIT` inferidos. Estos valores no forman parte del conjunto de
+Parámetros de Referencia automáticos del sistema.
+
+Los FPS observados se analizan directamente mediante las estadísticas de la
+telemetría y, cuando corresponda, mediante relaciones entre Evidencias y
+Parámetros Resueltos definidas por reglas de inferencia validadas.
+
+---
+
+# 19. Métricas derivadas térmicas
+
+## 19.1 Margen térmico
+
+Cuando exista un límite térmico definido para el sensor correspondiente,
+podrá calcularse:
+
+    margen_termico = limite_termico - temperatura_observada
+
+Un resultado positivo representa temperatura observada inferior al límite
+de referencia.
+
+Un resultado negativo representa una temperatura observada superior al
+límite de referencia.
+
+El resultado no constituye por sí mismo un diagnóstico ni una evaluación
+de una hipótesis.
+
+---
+
+## 19.2 Relación térmica respecto al límite
+
+Cuando el límite térmico sea distinto de cero, podrá calcularse:
+
+    ratio_termico = temperatura_observada / limite_termico
+
+El resultado representa únicamente la relación numérica entre la
+temperatura observada y el límite de referencia.
+
+---
+
+# 20. Métricas derivadas GPU
+
+Cuando estén disponibles simultáneamente temperatura Edge y temperatura
+Hotspot/Junction, podrá calcularse:
+
+    delta_hotspot_edge = temperatura_hotspot - temperatura_edge
+
+El resultado representa exclusivamente la diferencia térmica entre ambos
+sensores.
+
+El valor de referencia descrito en SPEC-0009 no deberá utilizarse en esta
+fase para determinar si el comportamiento es correcto o incorrecto.
+
+---
+
+# 21. Condiciones de cálculo
+
+Una métrica derivada sólo deberá calcularse cuando disponga de los datos
+necesarios para realizar la transformación.
+
+Cuando falte alguno de los valores requeridos:
+
+* la métrica no deberá fabricarse;
+* la métrica podrá quedar ausente;
+* deberá conservarse la causa de la ausencia cuando sea necesaria para mantener la trazabilidad.
+
+No deberán utilizarse valores sustitutos que puedan alterar el significado
+de la métrica.
+
+---
+
+# 22. Trazabilidad
+
+Toda métrica derivada deberá conservar:
+
+* los datos de entrada utilizados;
+* los parámetros de referencia utilizados, cuando existan;
+* la transformación aplicada;
+* el resultado obtenido.
+
+La métrica deberá poder reconstruirse a partir de sus entradas y de los parámetros definidos en SPEC-0009.
+
+---
+
+# 23. Restricciones específicas
+
+La Información Derivada:
+
+* no determinará si una hipótesis está respaldada;
+* no determinará si una hipótesis está contradicha;
+* no determinará diagnósticos;
+* no generará recomendaciones;
+* no establecerá causalidad.
+
+La interpretación de las métricas derivadas corresponde a las fases
+posteriores del Modelo de Razonamiento.
+
+
+## Implementación vigente (21/11/2026)
+
+Las estadísticas activas incluyen mínimo, media, mediana, máximo, P05, P95, P99 y cobertura válida/total por serie. Para RAM se informa el uso físico y la RAM física disponible, además de memoria comprometida y su margen, que son conceptos separados. Para VRAM se conservan P95, máximo y recuento de muestras a 50 MB o menos de capacidad. Los episodios aportan frecuencia, muestras afectadas y contexto. La fuente ejecutable de los cálculos es metrics/statistics.py; la procedencia de sensores está en documentación/ORIGEN DE LOS DATOS Y PARÁMETROS.txt.

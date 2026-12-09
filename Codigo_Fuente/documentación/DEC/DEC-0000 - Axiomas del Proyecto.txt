@@ -1,0 +1,119 @@
+DEC-0000 – Axiomas del Proyecto
+Estado
+
+Aprobado
+
+Tipo de decisión
+
+Axioma fundacional
+
+Finalidad
+
+Establecer los principios fundamentales sobre los que se construye el sistema de análisis.
+
+Estos principios constituyen la base conceptual del proyecto y deberán respetarse en toda decisión arquitectónica, metodológica y de implementación.
+
+Problema
+
+El desarrollo de un sistema de diagnóstico requiere un conjunto de principios estables que orienten su evolución.
+
+Sin una base conceptual claramente definida, las decisiones adoptadas durante el desarrollo pueden perder coherencia entre sí, dificultando la evolución de la arquitectura, la documentación y la implementación.
+
+Era necesario establecer un conjunto de axiomas que definieran los fundamentos permanentes del proyecto.
+
+Decisión
+
+El HWiNFO Analyzer se fundamenta en los siguientes axiomas.
+
+Axioma 1
+
+Las fuentes de información del sistema proporcionan Información Primaria; no proporcionan diagnósticos.
+
+Axioma 2
+
+Toda afirmación realizada por el analizador deberá poder trazarse hasta la información primaria que la sustenta.
+
+Axioma 3
+
+La evidencia es información objetiva, verificable y trazable que respalda o refuta una hipótesis.
+
+Axioma 4
+
+Una hipótesis nunca constituye un diagnóstico.
+
+Axioma 5
+
+Todo diagnóstico deberá estar respaldado por una cadena completa de razonamiento trazable.
+
+Axioma 6
+
+La evaluación de las hipótesis constituye una fase independiente del proceso de razonamiento.
+
+Axioma 7
+
+La ausencia de información suficiente nunca podrá sustituirse mediante inferencias no justificadas.
+
+Axioma 8
+
+Cuando una hipótesis no pueda evaluarse, el analizador deberá indicar explícitamente la causa que impide su evaluación.
+
+Axioma 9
+
+El objetivo del HWiNFO Analyzer es transformar información primaria en conocimiento técnico verificable mediante una cadena de razonamiento completamente trazable.
+
+Justificación
+
+Estos axiomas representan los principios permanentes del proyecto.
+
+No describen una implementación concreta ni un diseño específico, sino el marco conceptual que deberá respetarse durante toda la evolución del HWiNFO Analyzer.
+
+Las decisiones arquitectónicas posteriores deberán desarrollarse de forma coherente con estos principios.
+
+Consecuencias
+
+A partir de esta decisión:
+
+Toda decisión arquitectónica deberá ser compatible con los axiomas definidos en este documento.
+Ninguna implementación podrá contradecir estos principios.
+Cualquier revisión de los fundamentos del proyecto requerirá la modificación expresa de este DEC.
+Relación con otros DEC
+
+Los principios definidos en este documento sirven de base para las restantes decisiones arquitectónicas del proyecto.
+
+DEC-0001 – Arquitectura Dirigida por Especificaciones
+
+Define el modelo oficial de desarrollo del proyecto.
+
+DEC-0002 – Arquitectura del Modelo de Razonamiento
+
+Define el modelo oficial mediante el cual el analizador transforma la información primaria en conocimiento técnico.
+
+DEC-0003 – Definición Formal de los Conceptos Arquitectónicos
+
+Establece que todo concepto utilizado por el proyecto deberá disponer de una definición formal antes de formar parte de la arquitectura o de la implementación.
+
+Documentos afectados
+
+Todos los documentos del proyecto.
+
+Código afectado
+
+Todo el proyecto.
+
+Los principios definidos en este documento condicionan cualquier implementación presente o futura.
+
+Fecha
+
+20/07/2026
+
+Autor
+
+Proyecto HWiNFO Analyzer
+
+Daniel Jaén y ChatGPT (OpenAI)
+
+Observaciones
+
+Este documento ocupa el nivel más alto de la jerarquía de decisiones arquitectónicas del proyecto.
+
+Los documentos DEC-0001, DEC-0002 y DEC-0003 desarrollan estos fundamentos desde sus respectivos ámbitos y deberán mantenerse siempre coherentes con ellos.

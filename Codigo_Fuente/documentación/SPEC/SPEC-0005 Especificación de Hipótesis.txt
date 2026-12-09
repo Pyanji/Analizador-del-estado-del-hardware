@@ -1,0 +1,130 @@
+SPEC-0005 - Especificación de Hipótesis
+Estado
+Borrador corregido (V2).
+
+1. Objetivo
+Definir la estructura formal, el contrato de datos, la taxonomía y las garantías de trazabilidad de la entidad Hipótesis.
+
+Esta especificación establece la definición del modelo semántico del objeto Hipótesis dentro del Modelo de Razonamiento, garantizando su representación homogénea e independiente de la implementación técnica utilizada.
+
+2. Alcance
+La entidad Hipótesis constituye el elemento central del razonamiento técnico del sistema.
+
+Esta especificación define:
+
+La estructura mínima y los campos obligatorios de la entidad Hipótesis.
+
+Los requisitos de inmutabilidad y snapshot de formulación.
+
+La vinculación formal con los catálogos y taxonomías del sistema.
+
+Los requisitos de trazabilidad desde las Evidencias originarias.
+
+Esta especificación no define:
+
+La lógica para la formulación de Hipótesis (responsabilidad exclusiva de la SPEC-0004).
+
+El motor evaluativo ni los algoritmos de asignación de balance probatorio o estado (responsabilidad exclusiva de la SPEC-0006).
+
+3. Relación con la arquitectura
+Este componente está definido en:
+
+DEC-0002 — Arquitectura del Modelo de Razonamiento.
+
+DEC-0003 — Modelo de Dominio e Identificación de Componentes del Sistema.
+
+La entidad Hipótesis es instanciada en la fase de Generación de Hipótesis (SPEC-0004) y consumida como objeto de evaluación por la fase de Evaluación de Hipótesis (SPEC-0006).
+
+4. Definición del Objeto Hipótesis
+Una Hipótesis es una proposición técnica formal basada en una o varias Evidencias originarias (SPEC-0003). Puede describir una condición observable o postular una explicación, mecanismo o causa; la clase observacional no atribuye causalidad por sí misma.
+
+Una Hipótesis puede ser una observación verificable o una proposición explicativa; ambas se evalúan conforme a reglas, pero solo la segunda plantea una explicación o causa.
+
+5. Estructura y Contrato de Datos
+Toda entidad Hipótesis deberá contener de forma obligatoria la siguiente estructura de metadatos y datos:
+
+5.1 Identificador Único (id)
+Cadena de caracteres con unicidad global determinista o estocástica. Se utilizará el formato compuesto {session_id}::{hypothesis_id} o en su defecto un UUID v4, garantizando trazabilidad tanto en ejecuciones locales como en análisis comparativos históricos inter-sesión.
+
+5.2 Tipo de Proposición (tipo)
+Identificador categórico extraído del catálogo de tipos de proposición definido en la SPEC-0004. Entre los tipos implementados se encuentran PRESION_CAPACIDAD_VRAM, PICO_RAM_CERCANO_CAPACIDAD_OBSERVADO, PICO_VRAM_CERCANO_CAPACIDAD_OBSERVADO, LIMITE_TERMICO_CPU_ALCANZADO, LIMITE_TERMICO_GPU_ALCANZADO, ALTA_OCUPACION_CPU_OBSERVADA, ALTA_OCUPACION_GPU_OBSERVADA, ALTA_OCUPACION_SUBPROCESO_CPU_OBSERVADA, MARGEN_COMPROMISO_MEMORIA_BAJO_OBSERVADO e INDICADOR_PROCHOT_CPU_OBSERVADO. No se permiten valores de texto libre.
+
+5.3 Proposición Técnica (proposicion)
+Enunciado técnico atómico y no ambiguo que expresa una condición observada o una explicación hipotética sobre el sujeto.
+
+5.4 Sujeto Técnico (sujeto)
+Identificador del componente, dispositivo, sensor o subsistema técnico sobre el cual recae la proposición, perteneciente al árbol de componentes formalizado en la SPEC-0001 y el DEC-0003 (ej. GPU_CORE, CPU_PACKAGE, RAM_BUS).
+
+5.5 Trazabilidad Origen (evidencias_origen)
+Colección inmutable de identificadores de las Evidencias (SPEC-0003) que sirvieron de detonante o base para la formulación de la proposición.
+
+### 5.6 Contexto de Formulación (contexto_formulacion)
+
+Registro inmutable de trazabilidad que congela las condiciones efectivamente utilizadas durante la formulación de la Hipótesis.
+
+El contexto_formulacion deberá contener exclusivamente:
+
+* los valores y atributos de las Evidencias que hayan intervenido efectivamente en la evaluación de la condicion_logica;
+* los valores de los Parámetros Resueltos utilizados en la condicion_logica, junto con su estado de resolución en el momento de la evaluación;
+* el identificador y versión de la Regla de Inferencia que produjo la Hipótesis.
+
+El contexto_formulacion no constituye una nueva fuente de información ni podrá utilizarse para modificar o reevaluar posteriormente la Hipótesis.
+
+Su finalidad es conservar una representación inmutable de las condiciones efectivas existentes en el momento de la formulación.
+
+6. Invariantes del Objeto
+Durante todo el ciclo de vida de una Hipótesis dentro del pipeline de razonamiento, deberán cumplirse las siguientes restricciones:
+
+Inmutabilidad Proposicional y de Origen: Ninguna fase posterior podrá alterar la proposicion, el sujeto, el tipo, el id, el contexto_formulacion o la trazabilidad_origen de una Hipótesis instanciada.
+
+Atomicidad: Una Hipótesis representa una única afirmación técnica. No se permitirán proposiciones compuestas o ambiguas.
+
+Existencia de Evidencia Detonante: Ninguna Hipótesis puede ser instanciada en el sistema sin estar vinculada al menos a una Evidencia válida originaria (SPEC-0003).
+
+Nota de diseño: La falta de suficiencia probatoria para demostrar o refutar la hipótesis no invalida la existencia de la entidad; dicha suficiencia será determinada por la SPEC-0006. No obstante, la ausencia total de evidencia imposibilita la instanciación de la Hipótesis.
+
+7. Contrato de Instanciación y Consumo
+Al ser una especificación de estructura de entidad y no un componente de ejecución:
+
+Instanciación (Productor): La SPEC-0004 (Generación de Hipótesis) actúa como la única fase autorizada para construir e instanciar objetos que cumplan el contrato descrito en la presente especificación.
+
+Consumo (Consumidor): La SPEC-0006 (Evaluación de Hipótesis) consume estas instancias en modo de solo lectura para generar el resultado de evaluación asociado, manteniendo intacta la entidad original.
+
+8. Criterios de Validación
+Una instancia de Hipótesis se considerará formalmente válida si:
+
+Posee todos los campos obligatorios descritos en la Sección 5 completos y bien formados.
+
+El campo id cumple la norma de unicidad global.
+
+El sujeto existe en la taxonomía de la SPEC-0001 / DEC-0003.
+
+El tipo responde al catálogo semántico de la SPEC-0004.
+
+Contiene al menos una referencia válida en evidencias_origen apuntando a una Evidencia existente (SPEC-0003).
+
+No incluye atributos de evaluación, estado, diagnóstico o recomendación en su definición inicial (responsabilidades de SPEC-0006, SPEC-0007 y SPEC-0008 respectivamente).
+
+9. Documentos relacionados
+DEC-0002 — Arquitectura del Modelo de Razonamiento.
+
+DEC-0003 — Modelo de Dominio e Identificación de Componentes del Sistema.
+
+SPEC-0000 — Metodología de las Especificaciones.
+
+SPEC-0001 - Especificación de la Identificación Técnica
+
+SPEC-0002 — Métricas Derivadas y Procesamiento Secundario.
+
+SPEC-0003 — Especificación de las Evidencias.
+
+SPEC-0004 — Generación de Hipótesis.
+
+SPEC-0006 — Evaluación de Hipótesis.
+
+SPEC-0009 — Parámetros de Referencia y Configuración del Analizador.
+
+
+## Clarificación semántica vigente (21/11/2026)
+
+Una Hipótesis puede ser diagnóstica o observacional. Tipos observacionales implementados incluyen PICO_RAM_CERCANO_CAPACIDAD_OBSERVADO, PICO_VRAM_CERCANO_CAPACIDAD_OBSERVADO, LIMITE_TERMICO_CPU_ALCANZADO, LIMITE_TERMICO_GPU_ALCANZADO, tipos de alta ocupación, margen de compromiso bajo e indicador PROCHOT. Una hipótesis observacional describe una señal respaldada y no afirma causa ni throttling. Para las reglas activas, véase el catálogo canónico indicado en SPEC-0004.

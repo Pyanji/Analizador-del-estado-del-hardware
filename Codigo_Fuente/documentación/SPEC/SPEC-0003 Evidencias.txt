@@ -1,0 +1,318 @@
+SPEC-0003 - Especificación de las Evidencias
+Estado
+
+Borrador.
+
+1. Objetivo
+
+Definir el comportamiento del componente encargado de generar Evidencias a partir de la Información Derivada.
+
+Las Evidencias constituyen el conjunto de información objetiva y trazable que podrá ser utilizado posteriormente por los componentes responsables de la generación y evaluación de Hipótesis.
+
+La presente especificación define qué constituye una Evidencia, cómo debe generarse, qué información debe conservar y cuáles son los límites de responsabilidad del componente.
+
+2. Alcance
+
+Este componente evalúa la Información Derivada disponible y determina, mediante reglas previamente definidas, qué información constituye una Evidencia relevante para el proceso posterior de razonamiento.
+
+Una Evidencia podrá representar:
+
+un hecho observado directamente en la Información Derivada; o
+un hecho obtenido mediante una transformación o cálculo objetivamente reproducible realizado sobre una o varias Informaciones Derivadas.
+
+La generación de una Evidencia no podrá incorporar interpretaciones causales, diagnósticas o recomendaciones.
+
+La Información Derivada que no sea utilizada para generar Evidencias permanecerá disponible como información contextual para las capas que tengan permitido utilizarla, pero no constituirá por sí misma una Evidencia.
+
+El alcance de utilización de dicha información fuera del conjunto de Evidencias será determinado por las especificaciones correspondientes a cada componente.
+
+La responsabilidad de este componente finaliza con la generación del conjunto de Evidencias.
+
+3. Relación con la arquitectura
+
+Este componente está definido en:
+
+DEC-0002 – Arquitectura del Modelo de Razonamiento.
+
+La presente especificación desarrolla exclusivamente la responsabilidad asignada al componente de generación de Evidencias y no modifica la arquitectura establecida por DEC-0002.
+
+La secuencia conceptual es:
+
+Información Derivada
+        ↓
+    Evidencias
+        ↓
+    Hipótesis
+        ↓
+    Evaluación
+        ↓
+    Diagnóstico
+
+La Evidencia constituye información objetiva para las capas posteriores, pero no constituye por sí misma una Hipótesis ni un Diagnóstico.
+
+4. Entradas
+
+La entrada del componente es la Información Derivada.
+
+Cada elemento de entrada deberá cumplir el contrato definido en la SPEC-0002.
+
+El componente podrá utilizar una o varias Informaciones Derivadas para generar una Evidencia cuando las reglas de generación así lo establezcan.
+
+5. Contrato de entrada
+
+El componente utilizará exclusivamente la Información Derivada recibida como entrada.
+
+La Información Derivada deberá permanecer íntegra durante todo el proceso.
+
+El componente no modificará la Información Derivada utilizada para generar Evidencias.
+
+Toda operación realizada sobre la Información Derivada deberá producir información derivada adicional o una Evidencia sin alterar los datos de origen.
+
+La generación de Evidencias no podrá depender de información no declarada como entrada al componente.
+
+6. Salidas
+
+La salida del componente es el conjunto de Evidencias.
+
+Una Evidencia es una unidad semántica de información objetiva, verificable y trazable que representa un hecho observado o un resultado derivado objetivamente de la Información Derivada.
+
+Cada Evidencia deberá representar un hecho concreto y delimitado.
+
+Una Evidencia podrá generarse a partir de una o varias Informaciones Derivadas cuando el hecho que representa requiera dicha combinación.
+
+Del mismo modo, una misma Información Derivada podrá contribuir a la generación de una o varias Evidencias.
+
+La utilización de varias Informaciones Derivadas para generar una Evidencia no permitirá introducir una interpretación causal o diagnóstica.
+
+Toda Evidencia deberá mantener la trazabilidad respecto de todas las Informaciones Derivadas que hayan participado en su generación.
+
+7. Contrato de salida
+
+Toda Evidencia deberá cumplir las siguientes condiciones:
+
+derivarse exclusivamente de Información Derivada;
+representar una unidad semántica de información;
+representar un hecho objetivamente verificable;
+conservar la trazabilidad respecto de toda la información utilizada para generarla;
+poder reconstruirse a partir de la información de origen y de las reglas aplicadas;
+haber sido generada mediante reglas previamente definidas por el sistema;
+no incorporar explicaciones causales;
+no incorporar diagnósticos;
+no incorporar recomendaciones.
+
+Una Evidencia podrá contener información observada directamente o información calculada mediante operaciones objetivamente reproducibles.
+
+Los cálculos utilizados para generar una Evidencia deberán ser deterministas y estar definidos por las reglas correspondientes.
+
+La implementación podrá incorporar información adicional de soporte siempre que:
+
+no modifique el hecho representado por la Evidencia;
+no altere su significado;
+no introduzca interpretación causal o diagnóstica;
+no contradiga la presente especificación.
+7.1 Contrato mínimo de la entidad Evidencia
+
+Toda Evidencia deberá disponer, como mínimo, de los siguientes elementos:
+
+id: identificador único de la Evidencia dentro del ámbito de análisis;
+tipo: identificador categórico del tipo de Evidencia conforme al catálogo activo del sistema;
+contenido: representación del hecho objetivamente verificable que constituye la Evidencia;
+origen: referencias a todas las Informaciones Derivadas utilizadas para su generación;
+contexto: información contextual necesaria para interpretar el contenido de la Evidencia, cuando proceda.
+
+El contenido deberá representar únicamente:
+
+información observada; o
+información obtenida mediante una transformación o cálculo definido por las reglas de generación.
+
+El tipo de Evidencia no podrá determinarse mediante texto libre cuando exista un catálogo formal aplicable.
+
+Toda Evidencia deberá conservar las referencias necesarias para reconstruir su origen y verificar el contenido que representa.
+
+7.2 Naturaleza del contenido
+
+El contenido de una Evidencia podrá ser:
+
+a) Observado
+
+Cuando represente directamente un valor o hecho existente en la Información Derivada.
+
+Ejemplo conceptual:
+
+Temperatura máxima CPU = 75 °C
+b) Derivado objetivamente
+
+Cuando represente un resultado obtenido mediante una operación definida y reproducible sobre la Información Derivada.
+
+Ejemplo conceptual:
+
+Límite térmico GPU Edge resuelto = 100,5 °C
+
+si dicho valor procede de una regla de cálculo definida y de datos trazables.
+
+En ambos casos, la Evidencia deberá limitarse a representar el hecho obtenido.
+
+No deberá convertir dicho hecho en una explicación.
+
+Por ejemplo, la afirmación:
+
+La GPU está provocando una limitación térmica.
+
+no constituye una Evidencia, sino una interpretación que deberá corresponder, en su caso, a una Hipótesis posterior.
+
+8. Responsabilidades
+
+El componente deberá:
+
+identificar la Información Derivada susceptible de constituir Evidencia;
+aplicar las reglas previamente definidas para la generación de Evidencias;
+generar únicamente Evidencias respaldadas por la información disponible;
+conservar la trazabilidad completa de cada Evidencia;
+conservar la relación entre cada Evidencia y todas las Informaciones Derivadas utilizadas;
+garantizar que cada Evidencia represente un hecho objetivamente verificable;
+garantizar que las operaciones de cálculo utilizadas sean reproducibles;
+garantizar el cumplimiento del contrato de salida.
+
+El componente no deberá determinar qué explicación técnica representa una Evidencia.
+
+9. Reglas de funcionamiento
+
+La generación de Evidencias deberá realizarse exclusivamente mediante reglas previamente definidas.
+
+Las reglas podrán:
+
+seleccionar Información Derivada;
+comparar valores;
+realizar cálculos;
+combinar información cuando sea necesario para representar un hecho objetivo;
+generar valores derivados objetivamente verificables;
+determinar el tipo de Evidencia correspondiente.
+
+Las reglas no podrán:
+
+establecer causas;
+identificar cuellos de botella;
+determinar problemas de funcionamiento;
+formular Hipótesis;
+emitir Diagnósticos;
+generar Recomendaciones.
+
+Una misma entrada deberá producir siempre el mismo conjunto de Evidencias cuando se mantengan las mismas reglas y condiciones de ejecución.
+
+La ausencia de Evidencias no implica necesariamente la existencia de un problema en el sistema analizado.
+
+10. Invariantes
+
+Durante toda la ejecución del componente deberán cumplirse las siguientes propiedades:
+
+la Información Derivada nunca será modificada;
+toda Evidencia conservará su trazabilidad;
+toda Evidencia podrá reconstruirse a partir de la Información Derivada utilizada y de las reglas aplicadas;
+una misma entrada producirá siempre el mismo conjunto de Evidencias bajo las mismas reglas;
+toda Evidencia representará información objetiva;
+ninguna Evidencia incorporará una explicación causal;
+el componente nunca formulará Hipótesis;
+el componente nunca evaluará Hipótesis;
+el componente nunca emitirá Diagnósticos;
+el componente nunca generará Recomendaciones;
+ninguna Información Derivada utilizada para generar una Evidencia podrá perder su trazabilidad.
+11. Restricciones
+
+El componente no deberá:
+
+formular Hipótesis;
+establecer relaciones causales;
+identificar causas;
+identificar cuellos de botella;
+determinar problemas de funcionamiento;
+evaluar Hipótesis;
+emitir Diagnósticos;
+generar Recomendaciones;
+sustituir información ausente mediante valores genéricos;
+generar Evidencias basadas en criterios no definidos.
+
+La generación de Evidencias constituye una transformación objetiva de la Información Derivada y no constituye por sí misma un proceso de razonamiento causal o diagnóstico.
+
+12. Errores y situaciones excepcionales
+
+Cuando una Información Derivada no pueda evaluarse conforme a las reglas establecidas, el componente no deberá generar Evidencias basadas en criterios no definidos.
+
+Cuando falte información necesaria para generar una Evidencia, dicha Evidencia no deberá generarse salvo que una regla específica establezca un tratamiento válido para dicha ausencia.
+
+La ausencia de una Evidencia deberá tratarse como un resultado válido del proceso.
+
+Una ausencia de Evidencia no podrá interpretarse automáticamente como:
+
+ausencia del fenómeno;
+ausencia de un problema;
+funcionamiento correcto;
+funcionamiento incorrecto.
+
+Cuando una Evidencia no pueda reconstruirse o conservar su trazabilidad, deberá considerarse inválida y no deberá incorporarse al conjunto de Evidencias válido.
+
+13. Propiedades
+
+Las Evidencias deberán ser:
+
+objetivas: representan hechos observados o derivados objetivamente;
+deterministas: una misma entrada y unas mismas reglas producen el mismo resultado;
+reproducibles: su contenido puede volver a obtenerse mediante las mismas operaciones;
+verificables: puede comprobarse su correspondencia con la información de origen;
+trazables: puede identificarse toda la información utilizada para generarlas;
+semánticamente delimitadas: cada Evidencia representa una unidad de información concreta;
+no causales: no atribuyen causas ni explicaciones al hecho representado.
+14. Criterios de validación
+
+La especificación se considerará cumplida cuando:
+
+toda Evidencia pueda reconstruirse a partir de la Información Derivada utilizada y de las reglas de generación;
+toda Evidencia cumpla el contrato definido;
+toda Evidencia conserve la trazabilidad completa de sus fuentes;
+la generación sea reproducible para una misma entrada y unas mismas reglas;
+las Evidencias representen únicamente hechos observados o derivados objetivamente;
+no se introduzcan explicaciones causales durante la generación;
+no se introduzcan Hipótesis durante el proceso;
+no se emitan Diagnósticos durante el proceso;
+no se generen Recomendaciones durante el proceso.
+15. Observaciones
+
+La generación de Evidencias constituye la transición entre el tratamiento objetivo de la información y las capas posteriores del modelo de razonamiento.
+
+No toda la Información Derivada constituye una Evidencia.
+
+Una Información Derivada podrá permanecer disponible como información contextual sin formar parte del conjunto de Evidencias.
+
+La Evidencia debe entenderse como una unidad semántica de información objetiva, no como una agrupación arbitraria de múltiples datos independientes.
+
+Una Evidencia podrá requerir varias Informaciones Derivadas para poder representar correctamente un hecho objetivo. En ese caso, deberán conservarse todas las relaciones de origen necesarias para reconstruirla.
+
+La utilización conjunta de varias Informaciones Derivadas no convierte la Evidencia en una Hipótesis mientras el resultado siga representando exclusivamente un hecho objetivamente verificable.
+
+La interpretación causal de las Evidencias corresponde a las capas posteriores del sistema.
+
+En particular:
+
+Dato / Información Derivada
+          ↓
+     Evidencia
+          ↓
+      Hipótesis
+          ↓
+     Evaluación
+          ↓
+     Diagnóstico
+
+Por tanto:
+
+Una Evidencia puede aportar información necesaria para una Hipótesis, pero una Evidencia no constituye por sí misma una Hipótesis diagnóstica.
+
+16. Documentos relacionados
+DEC-0002 – Arquitectura del Modelo de Razonamiento.
+DEC-0003 – Definición Formal de los Conceptos Arquitectónicos.
+SPEC-0000 – Metodología de las Especificaciones.
+SPEC-0002 – Especificación de la Información Derivada.
+
+
+## Implementación vigente (21/11/2026)
+
+Las evidencias estadísticas conservan contexto de cobertura (muestras_validas, muestras_totales) para que evaluación decida si la serie es suficiente. El informe muestra cobertura de series clave. La falta de cobertura no se transforma en evidencia de ausencia de condición.

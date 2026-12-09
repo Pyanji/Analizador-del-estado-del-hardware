@@ -1,0 +1,116 @@
+# 01 - Filosofía del Proyecto
+
+## 1. Propósito
+
+HWiNFO Analyzer es un sistema de diagnóstico técnico cuyo objetivo es transformar información de monitorización en conocimiento técnico verificable.
+
+El sistema no debe limitarse a mostrar valores ni a generar informes descriptivos.
+
+Su finalidad es construir una explicación técnica del comportamiento observado mediante una cadena de razonamiento basada en información objetiva, evidencias, hipótesis evaluadas y conclusiones trazables.
+
+## 2. Principio fundamental
+
+El proyecto adopta como principio rector:
+
+> Primero comprender. Después estructurar. Finalmente implementar.
+
+La implementación no constituye el punto de partida del diseño.
+
+Antes de implementar una funcionalidad deberá comprenderse:
+
+* qué problema resuelve;
+* qué información necesita;
+* qué significado tiene esa información;
+* qué componente es responsable de procesarla;
+* qué resultado debe producir;
+* qué relación mantiene con las restantes fases del sistema.
+
+## 3. Separación entre datos y conocimiento
+
+Los datos procedentes de HWiNFO constituyen información primaria.
+
+El sistema debe transformar progresivamente esa información sin confundir los distintos niveles de conocimiento.
+
+La arquitectura distingue entre:
+
+* información primaria;
+* información derivada;
+* evidencia;
+* hipótesis;
+* evaluación;
+* diagnóstico;
+* recomendación.
+
+Cada nivel tiene una función específica.
+
+Ningún nivel deberá asumir la responsabilidad de otro.
+
+## 4. Razonamiento basado en evidencias
+
+Las conclusiones del sistema deberán estar respaldadas por información objetiva y verificable.
+
+Una afirmación no deberá considerarse válida simplemente porque resulte plausible.
+
+La plausibilidad podrá justificar la formulación de una hipótesis, pero no constituye por sí misma un diagnóstico.
+
+## 5. Trazabilidad
+
+Toda conclusión relevante deberá poder relacionarse con las evidencias que la sustentan y, en último término, con la información primaria de la que proceden.
+
+La trazabilidad constituye una propiedad fundamental del sistema.
+
+Cuando una conclusión no pueda justificarse mediante la información disponible, el sistema deberá reconocer explícitamente esa limitación.
+
+## 6. Separación entre observación e interpretación
+
+El sistema deberá distinguir entre:
+
+* lo que se observa;
+* lo que puede deducirse objetivamente;
+* lo que se propone como explicación;
+* lo que ha sido evaluado;
+* lo que finalmente se concluye.
+
+La existencia de un valor elevado, bajo o anómalo no constituye automáticamente una explicación causal.
+
+## 7. Ausencia de inferencia injustificada
+
+Cuando la información disponible no permita establecer una conclusión, el sistema no deberá completar la información mediante suposiciones no justificadas.
+
+La incertidumbre forma parte del resultado válido del diagnóstico.
+
+## 8. Arquitectura evolutiva
+
+La arquitectura deberá permitir que las reglas de análisis evolucionen sin alterar innecesariamente las responsabilidades de los componentes.
+
+Los cambios conceptuales deberán documentarse antes de convertirse en cambios permanentes de implementación.
+
+## 9. Documentación como parte del sistema
+
+La documentación constituye una parte integrante del proyecto.
+
+La arquitectura documentada deberá mantenerse sincronizada con la implementación.
+
+Toda modificación significativa de la arquitectura deberá quedar documentada.
+
+## 10. Principio de responsabilidad única
+
+Cada componente deberá tener una responsabilidad claramente delimitada.
+
+La existencia de varias funciones relacionadas dentro de un mismo proceso no implica que todas pertenezcan al mismo componente.
+
+La separación de responsabilidades deberá facilitar:
+
+* comprensión;
+* validación;
+* mantenimiento;
+* evolución;
+* trazabilidad.
+
+## 11. Objetivo final
+
+El objetivo del proyecto no es producir el mayor número posible de diagnósticos.
+
+El objetivo es producir diagnósticos técnicamente defendibles.
+
+Un resultado que reconoce correctamente una limitación de información es preferible a una conclusión aparentemente precisa pero no sustentada.

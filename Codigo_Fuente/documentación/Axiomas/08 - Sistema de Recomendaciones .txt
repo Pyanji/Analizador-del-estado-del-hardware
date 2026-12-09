@@ -1,0 +1,51 @@
+# 08 - Sistema de Recomendaciones
+
+## 1. Propósito
+
+El Sistema de Recomendaciones transforma un diagnóstico validado en acciones técnicas propuestas.
+
+## 2. Dependencia
+
+Las recomendaciones deberán derivarse de un diagnóstico previamente obtenido.
+
+No deberán generarse recomendaciones únicamente a partir de una métrica aislada.
+
+## 3. Trazabilidad
+
+Toda Recomendación deberá mantener trazabilidad directa hacia el Diagnóstico del que procede.
+
+La trazabilidad hacia las Evidencias se conservará de forma indirecta a través del Diagnóstico y de la cadena de razonamiento que lo sustenta.
+
+El Sistema de Recomendaciones no utilizará las Evidencias como una fuente independiente para modificar, justificar o sustituir el Diagnóstico recibido.
+
+## 4. Proporcionalidad
+
+La recomendación deberá ser proporcional a la importancia y solidez del diagnóstico.
+
+No deberá proponerse una intervención de alto impacto para una anomalía de importancia menor sin justificación.
+
+## 5. Prioridad
+
+El Sistema de Recomendaciones no determina la prioridad ni el orden relativo de las recomendaciones.
+
+Cuando existan varias recomendaciones, todas deberán ser generadas y asociadas al Diagnóstico correspondiente.
+
+La determinación de la prioridad y del orden relativo de las recomendaciones corresponde exclusivamente al Sistema de Priorización.
+
+## 6. Incertidumbre
+
+Cuando el diagnóstico no sea suficientemente sólido, las recomendaciones deberán reflejar dicha incertidumbre.
+
+No deberán presentarse acciones especulativas como soluciones confirmadas.
+
+## 7. Aplicabilidad
+
+Una recomendación deberá basarse únicamente en métricas y diagnósticos aplicables al contexto de la sesión.
+
+## 8. Independencia
+
+El Sistema de Recomendaciones no deberá modificar el diagnóstico que recibe.
+
+## 9. Resultado
+
+La salida consiste en recomendaciones técnicas trazables y justificadas.

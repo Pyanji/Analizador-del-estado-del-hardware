@@ -1,0 +1,135 @@
+# 10 - Validación
+
+## 1. Propósito
+
+La Validación determina si el comportamiento del sistema es coherente con la arquitectura, los contratos y las reglas definidas.
+
+## 2. Niveles de validación
+
+La validación deberá considerar, como mínimo:
+
+* validación de datos;
+* validación de componentes;
+* validación de integración;
+* validación del razonamiento;
+* validación de resultados;
+* validación de regresión.
+
+## 3. Validación de datos
+
+Deberá comprobarse que:
+
+* los datos pueden cargarse;
+* las columnas relevantes son identificadas;
+* las conversiones son válidas;
+* los valores mantienen su significado;
+* los datos insuficientes son detectados.
+
+## 4. Validación del Perfil de Carga
+
+Deberá comprobarse que:
+
+* el perfil identificado es coherente con las características observadas;
+* la confianza está justificada;
+* las métricas aplicables corresponden al perfil;
+* las métricas no aplicables no participan indebidamente en fases posteriores.
+
+## 5. Validación de evidencias
+
+Deberá comprobarse que las evidencias:
+
+* proceden de datos disponibles;
+* son trazables;
+* respetan la aplicabilidad;
+* no introducen inferencias injustificadas.
+
+## 6. Validación de hipótesis
+
+Deberá comprobarse que las hipótesis:
+
+* proceden de evidencias;
+* mantienen su trazabilidad;
+* no se presentan como diagnósticos antes de su evaluación.
+
+## 7. Validación de evaluación
+
+Deberá comprobarse que la evaluación:
+
+* utiliza las evidencias correspondientes;
+* conserva el significado de las hipótesis;
+* reconoce la insuficiencia de información;
+* produce resultados reproducibles.
+
+## 8. Validación del diagnóstico
+
+Deberá comprobarse que:
+
+* el diagnóstico utiliza hipótesis evaluadas;
+* las conclusiones están respaldadas;
+* no se utilizan métricas no aplicables;
+* las limitaciones se expresan explícitamente.
+
+## 9. Validación de recomendaciones
+
+Deberá comprobarse que las recomendaciones:
+
+* derivan del diagnóstico;
+* son coherentes con él;
+* son trazables;
+* respetan el nivel de confianza disponible.
+
+## 10. Validación de Priorización
+
+Deberá comprobarse que el Sistema de Priorización:
+
+* utiliza exclusivamente los criterios definidos para la priorización;
+* no modifica el contenido técnico de los Diagnósticos;
+* no modifica el contenido técnico de las Recomendaciones;
+* determina únicamente la prioridad y el orden relativo;
+* mantiene separadas la severidad del problema y la confianza del diagnóstico;
+* conserva la trazabilidad de la prioridad hacia los elementos que la justifican.
+
+Deberá comprobarse además que una Recomendación no adquiere prioridad mediante criterios ajenos a las reglas definidas por el Sistema de Priorización.
+
+## 11. Validación de regresión
+
+Toda modificación significativa deberá comprobarse contra casos de referencia.
+
+Una modificación que corrija un caso no deberá introducir regresiones en otros perfiles de carga.
+
+## 12. Casos de referencia
+
+El sistema deberá disponer de sesiones representativas de diferentes tipos de carga.
+
+Como mínimo deberán poder comprobarse:
+
+* carga CPU sostenida;
+* carga gráfica/interactiva;
+* carga mixta;
+* situaciones con datos insuficientes.
+
+## 13. Validación de aplicabilidad
+
+La validación deberá comprobar expresamente que una métrica no aplicable no genera diagnósticos.
+
+Por ejemplo, una sesión de procesamiento sostenido no deberá producir un diagnóstico de microstuttering únicamente porque el CSV contenga columnas de FPS y Frame Time.
+
+## 14. Validación de trazabilidad
+
+Toda conclusión deberá poder rastrearse hasta sus evidencias y, en último término, hasta los datos de origen.
+
+## 15. Criterio de aceptación
+
+Una modificación arquitectónica solo podrá considerarse aceptada cuando:
+
+* respete los axiomas;
+* respete los contratos;
+* produzca resultados coherentes;
+* mantenga la trazabilidad;
+* no introduzca regresiones conocidas.
+
+## 16. Documentación
+
+Los resultados relevantes de validación deberán quedar documentados.
+
+Las modificaciones que alteren el comportamiento arquitectónico deberán registrarse mediante el mecanismo de decisiones correspondiente.

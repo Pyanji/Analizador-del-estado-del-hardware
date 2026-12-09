@@ -1,0 +1,249 @@
+# 04 - Contratos de los Niveles
+
+## 1. Propósito
+
+Este documento define los contratos conceptuales entre las diferentes fases del Modelo de Razonamiento.
+
+Cada fase recibe una determinada clase de información y produce una salida con significado definido.
+
+## 2. Contrato de información primaria
+
+### Entrada
+
+Datos obtenidos directamente de las fuentes de información del sistema.
+
+### Responsabilidad
+
+Preservar e identificar la información recibida.
+
+### Salida
+
+Información primaria estructurada.
+
+### Restricciones
+
+No deberá generar:
+
+* evidencias;
+* hipótesis;
+* diagnósticos;
+* recomendaciones.
+
+## 3. Contrato de información derivada
+
+### Entrada
+
+Información primaria.
+
+### Responsabilidad
+
+Obtener métricas mediante transformaciones objetivas.
+
+### Salida
+
+Información derivada trazable.
+
+### Restricciones
+
+No deberá convertir automáticamente una métrica en diagnóstico.
+
+## 4. Contrato de estadísticas
+
+Las estadísticas constituyen un servicio de soporte para las fases que las necesiten y no introducen una fase adicional en el Modelo de Razonamiento.
+
+### Entrada
+
+Información estructurada.
+
+### Responsabilidad
+
+Describir estadísticamente el comportamiento observado.
+
+### Salida
+
+Estadísticas reproducibles.
+
+### Restricciones
+
+Las estadísticas no constituyen explicaciones causales.
+
+## 5. Contrato del Perfil de Carga
+
+El Perfil de Carga constituye información contextual de soporte para las fases que dependan de ella y no introduce una fase adicional en el Modelo de Razonamiento.
+
+### Entrada
+
+Información derivada y estadísticas relevantes.
+
+### Responsabilidad
+
+Determinar el contexto operacional de la sesión.
+
+### Salida
+
+El resultado deberá contener:
+
+* perfil;
+* confianza;
+* características;
+* métricas aplicables;
+* razones de clasificación.
+
+### Restricciones
+
+El Perfil de Carga no constituye diagnóstico.
+
+No deberá establecer causas.
+
+## 6. Contrato de aplicabilidad
+
+La información de aplicabilidad generada por el Perfil de Carga deberá propagarse a las fases que dependan de ella.
+
+Una fase posterior no deberá reconstruir independientemente el Perfil de Carga si ya existe uno válido para la sesión.
+
+## 7. Contrato de evidencias
+
+### Entrada
+
+Datos, estadísticas y contexto de carga.
+
+### Responsabilidad
+
+Extraer información objetiva relevante.
+
+### Salida
+
+Evidencias estructuradas.
+
+### Restricciones
+
+No deberá establecer diagnósticos.
+
+## 8. Contrato de hipótesis
+
+### Entrada
+
+Evidencias.
+
+### Responsabilidad
+
+Generar explicaciones provisionales.
+
+### Salida
+
+Hipótesis trazables.
+
+### Restricciones
+
+Una hipótesis no podrá considerarse diagnóstico.
+
+## 9. Contrato de evaluación
+
+### Entrada
+
+Hipótesis y evidencias relacionadas.
+
+### Responsabilidad
+
+Evaluar el respaldo probatorio de cada hipótesis.
+
+### Salida
+
+Hipótesis evaluadas.
+
+### Restricciones
+
+No deberá alterar arbitrariamente el significado de la hipótesis.
+
+## 10. Contrato de diagnóstico
+
+### Entrada
+
+Hipótesis evaluadas.
+
+### Responsabilidad
+
+Interpretar el conjunto de hipótesis evaluadas y establecer la conclusión técnica.
+
+### Salida
+
+Diagnóstico estructurado.
+
+### Restricciones
+
+No deberá presentar una hipótesis no evaluada como diagnóstico confirmado.
+
+## 11. Contrato de recomendaciones
+
+### Entrada
+
+Diagnóstico.
+
+### Responsabilidad
+
+Proponer acciones fundamentadas.
+
+### Salida
+
+Recomendaciones trazables al diagnóstico.
+
+## 12. Contrato de priorización
+
+### Entrada
+
+Recomendaciones generadas a partir del Diagnóstico.
+
+### Responsabilidad
+
+Determinar la prioridad y el orden relativo de las Recomendaciones conforme a los criterios definidos para este componente.
+
+### Salida
+
+Recomendaciones priorizadas y ordenadas.
+
+### Restricciones
+
+No deberá modificar el contenido técnico de las Recomendaciones.
+
+No deberá modificar el contenido técnico del Diagnóstico.
+
+No deberá generar nuevas Recomendaciones.
+
+No deberá formular Hipótesis ni establecer Diagnósticos.
+
+## 13. Contrato de exportación
+
+### Entrada
+
+Resultados del modelo.
+
+### Responsabilidad
+
+Representar los resultados.
+
+### Restricciones
+
+El exportador no deberá modificar el significado del diagnóstico.
+
+No deberá crear conclusiones nuevas.
+
+## 14. Regla de propagación
+
+La información contextual necesaria para interpretar una fase deberá acompañar a los datos que lleguen a esa fase.
+
+El contexto no deberá perderse entre componentes.
+
+## 15. Regla de no reutilización indebida
+
+Una salida de un nivel no deberá interpretarse como una salida de otro nivel.
+
+Por ejemplo:
+
+* estadística ≠ evidencia;
+* evidencia ≠ hipótesis;
+* hipótesis ≠ diagnóstico;
+* diagnóstico ≠ recomendación.
+
+## 16. Regla de trazabilidad
+
+Cada nivel deberá conservar suficiente información para permitir la trazabilidad hacia la fase anterior.

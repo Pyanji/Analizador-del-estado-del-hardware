@@ -1,0 +1,193 @@
+# 03 - Arquitectura del Diagnóstico
+
+## 1. Propósito
+
+La Arquitectura del Diagnóstico define la estructura mediante la cual HWiNFO Analyzer transforma la telemetría en un diagnóstico técnico.
+
+El diagnóstico se organiza como una cadena de procesamiento en la que cada fase tiene una responsabilidad específica.
+
+## 2. Flujo general
+
+El flujo conceptual del sistema es:
+
+Información primaria
+        ↓
+Carga y normalización
+        ↓
+Información derivada
+        ↓
+Estadísticas
+        ↓
+Perfil de Carga
+        ↓
+Evidencias
+        ↓
+Hipótesis
+        ↓
+Evaluación
+        ↓
+Diagnóstico
+        ↓
+Recomendaciones
+
+Los componentes de exportación se sitúan posteriormente y representan los resultados obtenidos por el modelo.
+
+## 3. Información primaria
+
+La información primaria procede directamente de la telemetría obtenida de HWiNFO.
+
+Esta información constituye la base factual del análisis.
+
+## 4. Información derivada
+
+La información derivada se obtiene mediante cálculos objetivos realizados sobre la información primaria.
+
+Ejemplos de información derivada incluyen:
+
+* medias;
+* máximos;
+* mínimos;
+* percentiles;
+* variabilidad;
+* métricas estadísticas;
+* relaciones calculadas entre variables.
+
+La información derivada no constituye por sí misma un diagnóstico.
+
+## 5. Perfil de Carga
+
+El Perfil de Carga describe la naturaleza operacional de la sesión analizada.
+
+Su función es proporcionar contexto al resto del sistema y determinar qué métricas son aplicables al análisis.
+
+El Perfil de Carga no constituye un diagnóstico.
+
+Tampoco establece por sí mismo una causa del comportamiento observado.
+
+## 6. Características del Perfil de Carga
+
+El Perfil de Carga podrá considerar características como:
+
+* carga sostenida de CPU;
+* carga sostenida de GPU;
+* carga gráfica;
+* comportamiento interactivo;
+* combinación de cargas.
+
+## 7. Perfiles
+
+El sistema contempla los siguientes perfiles de carga:
+
+* CPU_SOSTENIDA;
+* GPU_SOSTENIDA;
+* CPU_GPU;
+* INTERACTIVA_GRAFICA;
+* CARGA_MIXTA.
+
+La clasificación podrá evolucionar conforme evolucione el modelo.
+
+## 8. Confianza
+
+El Perfil de Carga deberá incluir un nivel de confianza asociado a la clasificación.
+
+La confianza expresa la solidez de las señales utilizadas para establecer el perfil.
+
+La confianza no constituye una probabilidad de que el diagnóstico sea correcto.
+
+## 9. Aplicabilidad de métricas
+
+El Perfil de Carga determina las métricas aplicables a la sesión.
+
+Una métrica puede existir físicamente en la telemetría y, sin embargo, no ser aplicable al análisis.
+
+Por ejemplo, una captura realizada durante una tarea de procesamiento sostenido puede contener datos de FPS y Frame Time aunque estas métricas no representen el comportamiento interactivo de la sesión.
+
+La existencia del dato no determina su aplicabilidad.
+
+## 10. Regla de aplicabilidad
+
+Una métrica declarada como no aplicable no deberá utilizarse posteriormente para:
+
+* generar evidencias;
+* formular hipótesis;
+* evaluar hipótesis;
+* establecer diagnósticos;
+* generar recomendaciones.
+
+La métrica podrá permanecer almacenada como información primaria o derivada, pero queda fuera del razonamiento correspondiente.
+
+## 11. Evidencias
+
+Las evidencias representan información objetiva relevante para explicar el comportamiento observado.
+
+La generación de evidencias deberá respetar el Perfil de Carga y la aplicabilidad de las métricas.
+
+## 12. Hipótesis
+
+Las hipótesis representan explicaciones provisionales derivadas de las evidencias.
+
+Una hipótesis deberá poder relacionarse con las evidencias que justifican su formulación.
+
+## 13. Evaluación
+
+La evaluación determina el grado en que las evidencias respaldan o contradicen una hipótesis.
+
+La evaluación constituye una fase independiente de la generación de hipótesis.
+
+## 14. Diagnóstico
+
+El diagnóstico interpreta las hipótesis evaluadas y determina la explicación técnica que mejor representa el comportamiento observado.
+
+El diagnóstico no deberá formular arbitrariamente nuevas hipótesis.
+
+## 15. Relación entre Evaluación y Diagnóstico
+
+La Evaluación determina el estado individual de las Hipótesis.
+
+El Diagnóstico interpreta conjuntamente las Hipótesis evaluadas para determinar la conclusión técnica correspondiente.
+
+Por tanto:
+
+Hipótesis evaluada como respaldada
+≠
+Diagnóstico.
+
+El Diagnóstico deberá considerar el conjunto de Hipótesis evaluadas, su consistencia y la información disponible conforme a las reglas del modelo de razonamiento.
+
+Ninguna Hipótesis individual adquiere automáticamente la condición de Diagnóstico por el mero hecho de haber sido evaluada favorablemente.
+
+## 16. Recomendaciones
+
+Las recomendaciones deberán derivarse del diagnóstico obtenido.
+
+No deberán generarse recomendaciones basadas únicamente en observaciones aisladas.
+
+El Sistema de Recomendaciones no determinará la prioridad ni el orden relativo de las recomendaciones.
+
+La determinación de la prioridad y del orden relativo corresponderá exclusivamente al Sistema de Priorización.
+
+## 17. Priorización
+
+La Priorización recibe las recomendaciones generadas a partir del diagnóstico.
+
+Su función consiste exclusivamente en determinar la prioridad y el orden relativo de dichas recomendaciones conforme a los criterios establecidos para este componente.
+
+La Priorización no modifica el contenido técnico del Diagnóstico ni de las Recomendaciones.
+
+La prioridad deberá poder justificarse mediante los factores definidos por el Sistema de Priorización.
+
+## 18. Trazabilidad
+
+La arquitectura deberá permitir recorrer el razonamiento desde el diagnóstico hasta las evidencias y desde estas hasta la información primaria.
+
+## 19. Regla de separación
+
+Cada fase deberá realizar únicamente las operaciones correspondientes a su responsabilidad.
+
+La arquitectura deberá evitar que:
+
+* el loader diagnostique;
+* las estadísticas formulen hipótesis;
+* las evidencias establezcan diagnósticos;
+* las hipótesis sean tratadas como conclusiones;
+* el exportador modifique el razonamiento.

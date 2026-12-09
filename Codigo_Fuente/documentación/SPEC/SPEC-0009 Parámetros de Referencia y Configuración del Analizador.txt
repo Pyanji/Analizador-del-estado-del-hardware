@@ -1,0 +1,381 @@
+# SPEC-0009 - Parámetros de Referencia y Configuración del Analizador
+
+## Estado
+
+Borrador.
+
+---
+
+# 1. Objetivo
+
+Definir los parámetros y valores de configuración utilizados por el Modelo de Razonamiento.
+
+Esta especificación constituye la referencia única para los parámetros que puedan afectar al comportamiento del sistema de análisis.
+
+Los valores definidos en esta especificación no deberán quedar duplicados de forma independiente en los componentes de implementación.
+
+---
+
+# 2. Alcance
+
+Esta especificación comprende:
+
+* parámetros de configuración del sistema;
+* parámetros de referencia utilizados por el Modelo de Razonamiento;
+* capacidades conocidas del hardware cuando sean necesarias para realizar cálculos;
+* valores de referencia térmicos;
+* parámetros relacionados con rendimiento;
+* parámetros necesarios para interpretar las métricas derivadas y evaluar hipótesis.
+
+No define las fórmulas mediante las que se obtienen métricas derivadas.
+
+No define las reglas mediante las que se evalúan hipótesis.
+
+---
+
+# 3. Relación con la arquitectura
+
+Este documento se relaciona con:
+
+* DEC-0002 - Arquitectura del Modelo de Razonamiento.
+* SPEC-0001 - Especificación de la Identificación Técnica.
+* SPEC-0002 - Especificación de la Información Derivada.
+* SPEC-0005 - Especificación de Hipótesis.
+* SPEC-0006 - Evaluación de Hipótesis.
+
+Los parámetros definidos aquí podrán ser utilizados por las fases correspondientes siempre que su utilización esté definida en la especificación de dichas fases.
+
+La resolución de parámetros dependientes del hardware podrá utilizar la Información Técnicamente Identificada producida por la Identificación Técnica definida en SPEC-0001.
+
+---
+
+# 4. Principios
+
+Todo parámetro definido por el sistema deberá:
+
+* tener un significado técnico explícito;
+* disponer de una unidad cuando sea aplicable;
+* disponer de una fuente o justificación;
+* mantener una única definición;
+* ser trazable hasta su origen;
+* no introducir una interpretación causal por sí mismo.
+
+Un valor no confirmado no deberá presentarse como un parámetro establecido.
+
+---
+
+# 5. Resolución de parámetros
+
+Los parámetros definidos por esta especificación podrán obtenerse
+mediante información disponible durante la ejecución del analizador.
+
+La resolución de un parámetro deberá identificar:
+
+* el parámetro solicitado;
+* el valor resuelto;
+* la unidad, cuando corresponda;
+* el origen del valor;
+* el estado de resolución;
+* la información utilizada para obtenerlo, cuando sea necesaria para
+  mantener la trazabilidad.
+
+La especificación no impone un mecanismo concreto de obtención del valor.
+
+El mecanismo de resolución podrá utilizar una o varias fuentes de
+información siempre que el resultado sea verificable y trazable.
+
+---
+
+# 6. Estados de resolución
+
+Todo parámetro utilizado por el sistema deberá encontrarse en uno de
+los siguientes estados:
+
+* RESUELTO;
+* NO_RESUELTO;
+* NO_APLICABLE.
+
+## RESUELTO
+
+El valor del parámetro ha podido determinarse de forma suficiente y
+su origen puede identificarse.
+
+## NO_RESUELTO
+
+No existe información suficiente para determinar el valor del parámetro
+con el grado de certeza requerido por el sistema.
+
+Un parámetro NO_RESUELTO no deberá sustituirse mediante un valor
+inventado, supuesto o arbitrario.
+
+## NO_APLICABLE
+
+El parámetro no corresponde al hardware, sensor, perfil o contexto
+analizado.
+
+---
+
+# 7. Parámetros dependientes del hardware
+
+Los parámetros cuyo valor dependa de las características del hardware
+no deberán establecerse como constantes universales cuando puedan
+obtenerse a partir del hardware identificado.
+
+Entre ellos podrán encontrarse, cuando sean necesarios:
+
+* límites térmicos del procesador;
+* límites térmicos de la GPU;
+* límites de temperatura de sensores específicos;
+* capacidad de memoria RAM;
+* capacidad de VRAM;
+* características técnicas de dispositivos de almacenamiento;
+* otros parámetros cuya dependencia respecto al hardware identificado
+  sea necesaria para el análisis.
+
+El valor concreto de estos parámetros deberá resolverse para el hardware
+correspondiente.
+
+---
+
+# 8. Parámetros dependientes del contexto
+
+Algunos parámetros podrán depender del contexto de la sesión y no
+exclusivamente del hardware.
+
+Entre ellos podrán encontrarse:
+
+* objetivo de FPS;
+* frecuencia de actualización del monitor;
+* límites de rendimiento establecidos para la sesión;
+* otros parámetros cuya aplicación dependa del contexto de análisis.
+
+Estos parámetros deberán identificarse como dependientes del contexto
+y no deberán tratarse como características universales del hardware.
+
+---
+
+# 9. Parámetros no resueltos
+
+Cuando un parámetro requerido por una fase posterior permanezca
+NO_RESUELTO, la fase que lo necesite deberá tratar explícitamente esa
+ausencia de información.
+
+No deberá utilizarse un valor alternativo no definido por el sistema
+para ocultar la ausencia del parámetro.
+
+---
+
+# 10. Trazabilidad de parámetros
+
+Todo parámetro RESUELTO deberá poder relacionarse con su origen.
+
+La trazabilidad deberá permitir determinar:
+
+* qué información permitió resolver el parámetro;
+* qué transformación, consulta o relación fue utilizada, cuando exista;
+* qué valor fue obtenido;
+* en qué unidad se expresa;
+* qué estado de resolución se asignó.
+
+---
+
+# 11. Separación entre parámetro y regla
+
+Esta especificación define los parámetros y su resolución.
+
+No define:
+
+* las fórmulas de las métricas derivadas;
+* las condiciones de evaluación de las hipótesis;
+* los estados de diagnóstico;
+* las recomendaciones.
+
+# 12. Catálogo de parámetros
+
+## 12.1 Parámetros dependientes del hardware
+
+PARAMETRO:
+    identificador: CPU_TJUNCTION_LIMIT
+    descripcion: Temperatura máxima de unión especificada para el procesador identificado.
+    tipo: NUMERIC
+    unidad: °C
+    dependencia: HARDWARE
+    origen: ESPECIFICACION_CPU
+    estado: NO_RESUELTO
+    aplicabilidad: CPU
+
+PARAMETRO:
+    identificador: GPU_EDGE_LIMIT
+    descripcion: Límite térmico de referencia para la temperatura Edge de la GPU identificada.
+    tipo: NUMERIC
+    unidad: °C
+    dependencia: HARDWARE
+    origen: TELEMETRIA_HARDWARE
+    estado: RESUELTO cuando existe telemetría HWiNFO válida
+    aplicabilidad: GPU
+
+PARAMETRO:
+    identificador: GPU_HOTSPOT_LIMIT
+    descripcion: Límite térmico de referencia para la temperatura Hotspot/Junction de la GPU identificada.
+    tipo: NUMERIC
+    unidad: °C
+    dependencia: HARDWARE
+    origen: TELEMETRIA_HARDWARE
+    estado: RESUELTO cuando existe telemetría HWiNFO válida
+    aplicabilidad: GPU
+
+PARAMETRO:
+    identificador: RAM_CAPACITY
+    descripcion: Capacidad total de memoria RAM instalada en el sistema.
+    tipo: NUMERIC
+    unidad: MB
+    dependencia: HARDWARE
+    origen: MECANISMO_RESOLUCION_PARAMETRO
+    estado: NO_RESUELTO
+    aplicabilidad: RAM
+
+PARAMETRO:
+    identificador: VRAM_CAPACITY
+    descripcion: Capacidad total de memoria gráfica disponible para la GPU identificada.
+    tipo: NUMERIC
+    unidad: MB
+    dependencia: HARDWARE
+    origen: MECANISMO_RESOLUCION_PARAMETRO
+    estado: NO_RESUELTO
+    aplicabilidad: VRAM
+
+
+## 12.2 Parámetros dependientes del contexto
+
+PARAMETRO:
+    identificador: REFRESH_RATE
+    descripcion: Frecuencia de actualización de la pantalla utilizada durante la sesión.
+    tipo: NUMERIC
+    unidad: Hz
+    dependencia: CONTEXTO
+    origen: IDENTIFICACION_MONITOR
+    estado: NO_RESUELTO
+    aplicabilidad: FPS
+
+
+
+## 12.3 Parámetros del modelo
+
+En la presente versión no se definen parámetros numéricos de modelo para Frame Time destinados a establecer límites absolutos universales.
+
+La evaluación del Frame Time deberá basarse en las relaciones matemáticas y referencias locales definidas por las especificaciones correspondientes.
+
+No deberán introducirse valores absolutos universales de Frame Time como límites de stutter sin una justificación explícita y compatible con la arquitectura del Modelo de Razonamiento.
+
+---
+
+# 13. Estructura de un parámetro
+
+Cada parámetro del sistema deberá definirse mediante una estructura
+formal que permita identificar su significado, origen y estado de
+resolución.
+
+La estructura mínima será:
+
+PARAMETRO:
+    identificador:
+    descripcion:
+    tipo:
+    unidad:
+    dependencia:
+    origen:
+    estado:
+    aplicabilidad:
+
+---
+
+# 14. Definición de los campos
+
+## identificador
+
+Identificador único del parámetro dentro del sistema.
+
+## descripcion
+
+Descripción técnica del significado del parámetro.
+
+## tipo
+
+Tipo de dato utilizado para representar su valor.
+
+## unidad
+
+Unidad del valor cuando corresponda.
+
+## dependencia
+
+Identifica de qué contexto depende el parámetro:
+
+* HARDWARE
+* CONTEXTO
+* SISTEMA
+* MODELO
+
+## origen
+
+Identifica la fuente, definición o mecanismo de referencia utilizado para resolver el parámetro.
+
+El origen deberá permitir determinar de forma trazable de dónde procede el valor resuelto.
+
+El origen de un parámetro no deberá confundirse con la regla que posteriormente utilice dicho parámetro.
+
+## estado
+
+Indica el estado de resolución:
+
+* RESUELTO
+* NO_RESUELTO
+* NO_APLICABLE
+
+## aplicabilidad
+
+Indica si el parámetro puede utilizarse en el contexto de análisis
+actual.
+
+---
+
+# 15. Documentos relacionados
+
+* DEC-0000 - Axiomas del Proyecto.
+* DEC-0001 - Arquitectura Dirigida por Especificaciones.
+* DEC-0002 - Arquitectura del Modelo de Razonamiento.
+* SPEC-0000 - Metodología de las Especificaciones.
+* SPEC-0001 - Especificación de la Identificación Técnica.
+* SPEC-0002 - Especificación de la Información Derivada.
+* SPEC-0003 - Especificación de las Evidencias.
+* SPEC-0004 - Generación de Hipótesis.
+* SPEC-0005 - Especificación de Hipótesis.
+* SPEC-0006 - Evaluación de Hipótesis.
+
+---
+
+Las reglas de evaluación correspondientes se definirán en SPEC-0006.
+
+# 16. Implementación vigente
+
+La resolución de parámetros se implementa actualmente en `config.py`, sin
+crear un módulo paralelo de resolución.
+
+El mecanismo consume `tools/Hardware_Raw.json` y aplica fuentes de referencia
+asociadas al hardware identificado.
+
+Para el CPU Intel Core i5-12400F se dispone de una referencia específica de
+fabricante para `CPU_TJUNCTION_LIMIT = 100 °C`. La fuente se conserva junto
+con el parámetro para mantener la trazabilidad.
+
+`GPU_EDGE_LIMIT` y `GPU_HOTSPOT_LIMIT` se resuelven a partir de la telemetría
+HWiNFO emparejada con sus porcentajes de utilización del límite térmico,
+conservando el método de derivación y las muestras utilizadas. No se emplean
+valores térmicos genéricos como sustitución.
+
+`RAM_CAPACITY`, `VRAM_CAPACITY` y `REFRESH_RATE` se obtienen de
+`Hardware_Raw.json` cuando la información necesaria está disponible.
+
+Esta implementación no modifica la definición de las reglas de evaluación:
+únicamente proporciona los parámetros conforme al contrato de esta
+especificación.

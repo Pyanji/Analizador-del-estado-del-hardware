@@ -1,0 +1,143 @@
+SPEC-0004 - Generacion de Hipótesis.txt
+Estado
+Borrador corregido (V3 - Revisión de Arquitectura).
+1. Objetivo
+Definir los mecanismos, el contrato formal de las reglas de inferencia, las condiciones de detonación y los requisitos de trazabilidad para la formulación de instancias del objeto Hipótesis (SPEC-0005 - Especificacion de Hipotesis.txt) a partir de las Evidencias (SPEC-0003 -Evidencias.txt) identificadas en el sistema.
+2. Alcance
+Esta especificación define:
+• El catálogo semántico versionado y acotado de tipos de proposición que el motor es capaz de instanciar.
+• El contrato formal de una Regla de Inferencia y la lógica de detonación.
+• La construcción del contrato de salida inmutable compatible con SPEC-0005 - Especificacion de Hipotesis.txt.
+Esta especificación no define:
+• La extracción ni validación de datos primarios o la creación de Evidencias (responsabilidad de SPEC-0001 - Especificacion de la Identificacion Tecnica.txt, SPEC-0002 - Especificacion de la Informacion Derivada.txt y SPEC-0003 -Evidencias.txt).
+• El modelo de entidad, campos obligatorios o invariantes del objeto Hipótesis (responsabilidad de SPEC-0005 - Especificacion de Hipotesis.txt).
+• La evaluación del balance probatorio, asignación de estado o suficiencia de las hipótesis (responsabilidad de SPEC-0006- Evaluacion de Hipotesis.txt).
+3. Relación con la arquitectura y Tubería de Datos
+Este componente está definido en:
+• DEC-0002 — Arquitectura del Modelo de Razonamiento.
+• DEC-0003 — Modelo de Dominio e Identificación de Componentes del Sistema.
+3.1 Tubería de Entrada Unificada
+La SPEC-0004 - Generacion de Hipótesis.txt consume exclusivamente instancias formalizadas del objeto Evidencia (SPEC-0003 -Evidencias.txt). Queda explícitamente prohibido el consumo directo de métricas primarias o derivadas (SPEC-0002 - Especificacion de la Informacion Derivada.txt) que no hayan sido encapsuladas previamente en una Evidencia.
+3.2 Contrato con el Sistema de Parámetros
+Para la evaluación de las condiciones lógicas, el generador utiliza exclusivamente los Parámetros Resueltos requeridos por la regla de inferencia. Estos parámetros son proporcionados por el mecanismo de resolución definido en la SPEC-0009. La SPEC-0004 no resuelve, modifica ni establece valores de parámetros; únicamente consume el valor efectivo y el estado de resolución proporcionados para el ámbito de análisis correspondiente.
+SPEC-0003 (Evidencias) ────────┐
+                               ├─→ [SPEC-0004: ReglaInferencia] ─→ SPEC-0005 (Hipótesis)
+SPEC-0009 (Parám. Resueltos) ──┘
+4. Catálogo Semántico Versionado de Tipos de Proposición (tipo)
+Versión vigente del catálogo implementado: 1.6.0
+En cumplimiento de la SPEC-0005, se define el catálogo categórico. Los tipos genéricos 4.1–4.5 son propuestas taxonómicas y no se instancian en el catálogo activo. La lista exhaustiva de tipos implementados está en la sección 10 y `metrics/rule_catalog.py`; cualquier ampliación requiere actualizar la versión.
+4.1 LIMITACION_HARDWARE
+• Definición: Postula que un componente opera o ha alcanzado un límite físico, térmico-eléctrico de diseño o de especificación del fabricante que restringe el rendimiento del subsistema.
+• Ámbito: Estrangulamiento por límite de TDP/PPT/EDC, saturación de ancho de banda del bus PCI Express, agotamiento de capacidad de VRAM/RAM.
+4.2 ANOMALIA_TERMICA
+• Definición: Postula una excursión de temperatura fuera de los márgenes operacionales o la activación de mecanismos de protección por sobrecalentamiento en un componente.
+• Ámbito: Activación de Thermal Throttling, superación de temperatura crítica T_j, gradientes de temperatura anómalos entre núcleos de un mismo encapsulado.
+4.3 CUELLO_BOTELLA
+• Definición: Postula una asimetría de rendimiento donde la capacidad de procesamiento o transferencia del subsistema A limita el rendimiento efectivo alcanzable por el subsistema B.
+• Ámbito: CPU limitando la tasa de fotogramas de la GPU (CPU Bottleneck), I/O de almacenamiento limitando la velocidad de carga de activos en RAM.
+4.4 CONFIGURACION_SUBOPTIMA
+• Definición: Postula que un componente opera con parámetros explícitos de configuración en firmware, BIOS/UEFI o sistema operativo que no coinciden con los valores o perfiles recomendados para su máximo rendimiento o estabilidad.
+• Ámbito: Perfiles de memoria XMP/EXPO deshabilitados, plan de energía del sistema operativo restrictivo, frecuencias de bus fuera de la especificación nominal por ajuste manual.
+4.5 DEGRADACION_OPERATIVA
+• Definición: Postula un deterioro físico o funcional acumulativo en un componente, sustentado por registros de errores de hardware o contadores de fallos persistentes.
+• Ámbito: Incremento de sectores reasignados o errores en atributos S.M.A.R.T. de un SSD/HDD, acumulación de eventos de corrección de memoria ECC o WHEA hardware.
+4.6 PRESION_CAPACIDAD_VRAM
+• Definición: Observa proximidad repetida de VRAM a la capacidad resuelta.
+• Ámbito implementado: VRAM P95 >= capacidad resuelta −50 MB (R-0001). El máximo puntual se clasifica por separado mediante R-0010.
+4.7 PICO_RAM_CERCANO_CAPACIDAD_OBSERVADO
+• Definición: Observa un máximo puntual de RAM próximo a la capacidad.
+• Ámbito implementado: RAM máxima >= capacidad resuelta −50 MB (R-0002); no implica presión sostenida ni paginación.
+4.8 LIMITE_TERMICO_GPU_ALCANZADO (observacional; no confirma throttling)
+• Edge o Hotspot máximo alcanza el límite resuelto (R-0003).
+4.9 ALTA_OCUPACION_CPU_OBSERVADA
+• CPU Usage P95 >=95 % (R-0004); no demuestra cuello de botella.
+4.10 LIMITE_TERMICO_CPU_ALCANZADO (observacional; no confirma throttling)
+• CPU máxima alcanza Tjunction resuelto (R-0005).
+4.11 ALTA_OCUPACION_GPU_OBSERVADA
+• GPU Usage P95 >=95 % (R-0006); no demuestra cuello de botella.
+4.12 ALTA_OCUPACION_SUBPROCESO_CPU_OBSERVADA
+• P95 del subproceso lógico de mayor uso >=95 % (R-0007).
+4.13 MARGEN_COMPROMISO_MEMORIA_BAJO_OBSERVADO
+• Uso máximo del límite de compromiso >=95 % (R-0008); no demuestra paginación.
+4.14 INDICADOR_PROCHOT_CPU_OBSERVADO
+• Una o más muestras válidas indican PROCHOT activo (R-0009); no identifica la causa.
+4.15 PICO_VRAM_CERCANO_CAPACIDAD_OBSERVADO
+• VRAM máxima >= capacidad resuelta −50 MB (R-0010); observación puntual.
+
+5. Reglas de Inferencia y Detonación
+5.1 Contrato Formal del Objeto `ReglaInferencia`
+
+Toda regla utilizada por la `SPEC-0004 - Generación de Hipótesis` deberá responder de manera unívoca a la siguiente estructura formal:
+
+| Campo | Tipo / Formato | Descripción |
+|---|---|---|
+| `id_regla` | Cadena (`R-XXXX`) | Identificador único e inmutable de la regla. |
+| `tipo_hipotesis` | Categórico | Valor exacto perteneciente a la versión del Catálogo Semántico declarada como activa para la regla. |
+| `evidencias_requeridas` | Lista de identificadores/grupos alternativos (`SPEC-0003`) | Identificadores de las Evidencias concretas que deben estar disponibles para evaluar la regla. Una regla puede declarar grupos alternativos cuando su condición lógica admite alternativas. Su presencia constituye una condición de disponibilidad y no implica por sí misma que la `condicion_logica` resulte verdadera. |
+| `parametros_evaluados` | Lista de IDs (`SPEC-0009`) | Identificadores de los Parámetros de Referencia cuya resolución es requerida para evaluar la `condicion_logica` de la regla. |
+| `condicion_logica` | Expresión booleana determinista | Expresión lógica que evalúa exclusivamente atributos, valores y estados contenidos en las Evidencias requeridas y los Parámetros Resueltos declarados en `parametros_evaluados`. La expresión podrá combinar estos operandos mediante los operadores lógicos y de comparación definidos por el contrato de la regla. No podrá acceder directamente a Información Primaria, Información Derivada, fuentes externas ni valores de parámetros no declarados en la regla. |
+| `sujeto_evaluado` | Referencia (`SPEC-0001`) | Componente técnico objetivo sobre el cual recae la proposición. |
+| `plantilla_proposicion` | Cadena formateada | Patrón textual atómico utilizado para instanciar la proposición técnica. |
+| `version_regla` | SemVer (`X.Y.Z`) | Versión de la regla utilizada para la trazabilidad de la inferencia. |
+| `version_catalogo_tipos` | SemVer (`X.Y.Z`) | Versión del catálogo semántico que valida `tipo_hipotesis`. |
+
+El `contexto_formulacion` **no constituye un campo independiente de la definición de `ReglaInferencia`**. Su contenido se determina de forma derivada a partir de las Evidencias y Parámetros Resueltos que intervienen efectivamente en la evaluación de la `condicion_logica` de la regla ejecutada, junto con la identificación y versión de la regla que produjo la Hipótesis.
+5.2 Mecanismo de Inferencia
+Una Regla de Inferencia podrá detonar la instanciación de una Hipótesis únicamente cuando todas las evidencias_requeridas estén disponibles, todos los parametros_evaluados necesarios para la evaluación se encuentren resueltos y la condicion_logica se evalúe como Verdadera. La detonación de la regla constituye exclusivamente un criterio de formulación y no implica confirmación, suficiencia ni validez causal de la Hipótesis.
+"ReglaInferencia" ("Evidencias (`SPEC-0003`)" , "Parámetros (`SPEC-0009`)" )⟹"Hipótesis (`SPEC-0005`)" 
+6. Construcción del Contrato de Salida (Conformidad con SPEC-0005)
+Al instanciar una Hipótesis, la SPEC-0004 - Generacion de Hipótesis.txt garantiza la creación de una entidad que cumple con la SPEC-0005 - Especificacion de Hipotesis.txt, construyendo el objeto con:
+1. id: Identificador único de la hipótesis.
+2. tipo: Valor estricto del Catálogo (Sección 4).
+3. sujeto: Identificador formal del componente según SPEC-0001 - Especificacion de la Identificacion Tecnica.txt y DEC-0003.
+4. proposicion: Enunciado técnico atómico resultante de aplicar la plantilla_proposicion.
+5. evidencias_origen: Colección inmutable de identificadores de las Evidencias (SPEC-0003 -Evidencias.txt) que satisficieron la condicion_logica.
+6. contexto_formulacion: Fotografía de trazabilidad (snapshot) que congela únicamente:
+o Los valores y atributos de las Evidencias que hayan intervenido efectivamente en la evaluación de la condicion_logica.
+o Los valores de los Parámetros Resueltos (SPEC-0009 - Parametros de Referencia y Configuracion del Analizador.txt) utilizados en la condicion_logica incluyendo su estado de resolución en el momento de la evaluación.
+o El id_regla y version_regla ejecutada.
+7. Invariantes del Proceso de Generación
+1. Inhibición sin Evidencia: Se prohíbe la generación de hipótesis sin al menos una Evidencia de origen formalizada en la SPEC-0003 -Evidencias.txt.
+2. Independencia Evaluativa: La SPEC-0004 no asignará estados ni resultados de evaluación, pesos probatorios, grados de suficiencia o refutación, ni formulará veredictos sobre las Hipótesis generadas.
+3. Inmutabilidad Contractual: Una vez instanciada una Hipótesis a la salida de esta fase, ninguno de sus campos contractuales ni su contexto_formulacion podrá ser modificado por procesos posteriores. La evaluación de la Hipótesis deberá producir el resultado correspondiente sin alterar la entidad Hipótesis de origen.
+8. Criterios de Validación de la Fase
+La ejecución del motor de generación de hipótesis se considerará válida si:
+• Toda Hipótesis generada cumple de forma estricta con el esquema de la SPEC-0005 - Especificacion de Hipotesis.txt.
+• El campo tipo de cada hipótesis corresponde exclusivamente a la versión activa del Catálogo (§ 4).
+• Toda Hipótesis referencia únicamente Evidencias que existen dentro del ámbito de análisis activo.
+• El contexto_formulacion contiene exclusivamente los valores y atributos de las Evidencias que intervinieron efectivamente en la condicion_logica, los valores y estados de resolución de los Parámetros Resueltos utilizados por dicha condición, y la identificación y versiones de la Regla de Inferencia y del catálogo semántico ejecutados.
+9. Documentos relacionados
+• DEC-0002 — Arquitectura del Modelo de Razonamiento.
+• DEC-0003 — Modelo de Dominio e Identificación de Componentes del Sistema.
+• SPEC-0000 - Metodologia de las Especificaciones.txt
+• SPEC-0001 - Especificacion de la Identificacion Tecnica.txt
+• SPEC-0002 - Especificacion de la Informacion Derivada.txt
+• SPEC-0003 -Evidencias.txt
+• SPEC-0005 - Especificacion de Hipotesis.txt
+• SPEC-0006- Evaluacion de Hipotesis.txt
+• SPEC-0009 - Parametros de Referencia y Configuracion del Analizador.txt
+
+# 10. Reglas de inferencia implementadas (catálogo 1.6.0)
+
+La fuente canónica es `metrics/rule_catalog.py`. Esta sección sustituye las
+listas de reglas anteriores de esta especificación.
+
+- R-0001 `PRESION_CAPACIDAD_VRAM`: VRAM P95 >= capacidad resuelta −50 MB.
+- R-0002 `PICO_RAM_CERCANO_CAPACIDAD_OBSERVADO`: RAM máxima >= capacidad
+  resuelta −50 MB; solo pico, no presión sostenida.
+- R-0003 `LIMITE_TERMICO_GPU_ALCANZADO`: Edge o Hotspot máximo alcanza el
+  límite resuelto; observacional.
+- R-0004 `ALTA_OCUPACION_CPU_OBSERVADA`: CPU Usage P95 >=95 %.
+- R-0005 `LIMITE_TERMICO_CPU_ALCANZADO`: CPU máximo alcanza Tjunction resuelto;
+  observacional.
+- R-0006 `ALTA_OCUPACION_GPU_OBSERVADA`: GPU Usage P95 >=95 %.
+- R-0007 `ALTA_OCUPACION_SUBPROCESO_CPU_OBSERVADA`: P95 del subproceso lógico
+  máximo >=95 %.
+- R-0008 `MARGEN_COMPROMISO_MEMORIA_BAJO_OBSERVADO`: uso máximo del límite de
+  compromiso >=95 %; no demuestra paginación.
+- R-0009 `INDICADOR_PROCHOT_CPU_OBSERVADO`: al menos una muestra válida activa.
+- R-0010 `PICO_VRAM_CERCANO_CAPACIDAD_OBSERVADO`: VRAM máxima >= capacidad
+  resuelta −50 MB; observación puntual, distinta de R-0001.
+
+Las reglas observacionales no afirman causalidad. Los umbrales de ocupación y
+márgenes son operativos del analizador, no límites universales de hardware.

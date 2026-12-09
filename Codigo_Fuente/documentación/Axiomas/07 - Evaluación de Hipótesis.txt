@@ -1,0 +1,81 @@
+# 07 - Evaluación de Hipótesis
+
+## 1. Propósito
+
+La Evaluación de Hipótesis determina el grado en que las evidencias disponibles respaldan, contradicen o dejan sin resolver una hipótesis.
+
+## 2. Entrada
+
+La evaluación recibe:
+
+* hipótesis;
+* evidencias asociadas;
+* contexto necesario para interpretar dichas evidencias.
+
+## 3. Naturaleza de la evaluación
+
+La evaluación constituye una fase independiente de la generación de hipótesis.
+
+Una hipótesis puede existir antes de ser evaluada.
+
+## 4. Estados de evaluación
+
+Una hipótesis podrá quedar:
+
+* respaldada;
+* parcialmente respaldada;
+* contradicha;
+* no evaluable;
+* insuficientemente sustentada.
+
+Los estados definitivos deberán ser concretados por las reglas de evaluación del sistema.
+
+Una Hipótesis evaluada como respaldada no constituye por sí misma un Diagnóstico.
+
+El estado de evaluación describe exclusivamente el resultado de la evaluación de esa Hipótesis.
+
+## 5. Balance probatorio
+
+La evaluación deberá considerar conjuntamente:
+
+* evidencias favorables;
+* evidencias desfavorables;
+* ausencia de información relevante;
+* consistencia interna;
+* aplicabilidad de las métricas utilizadas.
+
+## 6. Aplicabilidad
+
+Una hipótesis no deberá recibir respaldo mediante una métrica que el Perfil de Carga haya declarado no aplicable.
+
+## 7. No evaluabilidad
+
+Cuando una hipótesis no pueda evaluarse por falta de información suficiente, deberá indicarse explícitamente la causa.
+
+La no evaluabilidad no constituye confirmación ni refutación.
+
+## 8. Trazabilidad
+
+La evaluación deberá conservar la relación entre:
+
+Hipótesis
+→ Evidencias
+→ Resultado de evaluación.
+
+## 9. Independencia semántica
+
+La evaluación no deberá cambiar el significado de la hipótesis.
+
+Su función consiste en determinar el grado de respaldo disponible.
+
+## 10. Resultado de la evaluación
+
+La salida de esta fase consiste en un conjunto de Hipótesis evaluadas y preparadas para la fase de Diagnóstico.
+
+El resultado de la evaluación no constituye por sí mismo un Diagnóstico.
+
+Una Hipótesis evaluada como respaldada no se convierte automáticamente en un Diagnóstico publicado.
+
+La Evaluación determina únicamente el estado de cada Hipótesis conforme a las reglas de evaluación.
+
+La determinación del Diagnóstico corresponde exclusivamente a la fase de Diagnóstico.

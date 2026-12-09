@@ -1,0 +1,91 @@
+DEC-0003 – Definición Formal de los Conceptos Arquitectónicos
+Estado
+
+En elaboración
+
+Tipo de decisión
+
+Gobernanza terminológica
+
+Finalidad
+
+Establecer el significado oficial de los conceptos arquitectónicos utilizados por el proyecto para garantizar un uso consistente de la terminología.
+
+Problema
+
+La utilización de conceptos arquitectónicos sin una definición formal puede dar lugar a interpretaciones inconsistentes entre la documentación y la implementación del sistema.
+
+Decisión
+
+El proyecto adopta las definiciones contenidas en este documento como referencia oficial para todos los documentos, implementaciones y decisiones arquitectónicas.
+
+Justificación
+
+Una terminología única y consistente facilita la comprensión del sistema, evita ambigüedades y garantiza la coherencia entre la arquitectura y su implementación.
+
+Conceptos arquitectónicos
+Información primaria
+
+Información original obtenida directamente de HWiNFO64, sin interpretación ni transformación que altere su significado.
+
+Referencia: DEC-0002.
+
+Información derivada
+
+Información obtenida objetivamente a partir de la Información primaria mediante transformaciones o cálculos trazables.
+
+Referencia: DEC-0002.
+
+Evidencia
+
+Información objetiva, verificable y trazable que respalda o refuta una o varias hipótesis.
+
+Referencia: DEC-0000 y DEC-0002.
+
+Hipótesis
+
+Explicación provisional del comportamiento observado, generada a partir de las Evidencias y pendiente de evaluación.
+
+Referencia: DEC-0000 y DEC-0002.
+
+Diagnóstico
+
+Conclusión técnica obtenida a partir de las hipótesis evaluadas y respaldada por una cadena de razonamiento trazable.
+
+Referencia: DEC-0000 y DEC-0002.
+
+Recomendación
+
+Acción propuesta por el sistema a partir del Diagnóstico.
+
+Referencia: DEC-0002.
+
+Consecuencias
+
+Todos los documentos y componentes del proyecto deberán utilizar la terminología definida en este documento.
+
+Relación con otros DEC
+DEC-0000: establece los principios fundamentales del proyecto.
+DEC-0001: establece la metodología de desarrollo.
+DEC-0002: establece el modelo oficial de razonamiento.
+Documentos afectados
+
+Toda la documentación técnica del proyecto.
+
+Código afectado
+
+Todo componente que utilice los conceptos definidos en este documento.
+
+Fecha
+
+22/07/2026
+
+Autor
+
+Proyecto HWiNFO Analyzer
+
+Daniel Jaén y ChatGPT (OpenAI)
+
+Observaciones
+
+Este documento constituye el glosario arquitectónico oficial del proyecto.

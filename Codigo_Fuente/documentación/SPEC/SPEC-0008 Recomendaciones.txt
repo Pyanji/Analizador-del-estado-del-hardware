@@ -1,0 +1,175 @@
+SPEC-0008 � Especificaci�n del Sistema de Recomendaciones
+Estado
+
+Borrador corregido.
+
+1. Objetivo
+
+Definir el comportamiento del componente Sistema de Recomendaciones, responsable de transformar los Diagn�sticos emitidos por la fase de Diagn�stico en propuestas de acci�n t�cnico-operativas orientadas a la resoluci�n, mitigaci�n o optimizaci�n del estado del sistema.
+
+Este componente no eval�a m�tricas, no formula Hip�tesis ni Diagn�sticos, y no determina la prioridad de ejecuci�n o presentaci�n de las acciones formuladas.
+
+2. Alcance
+
+El Sistema de Recomendaciones constituye la octava fase del Modelo de Razonamiento.
+
+Su responsabilidad consiste exclusivamente en formular acciones t�cnicas adecuadas para corregir o mitigar las condiciones identificadas por la fase de Diagn�stico.
+
+Esta especificaci�n define:
+
+las condiciones de generaci�n de Recomendaciones;
+la vinculaci�n formal entre una Recomendaci�n y el Diagn�stico que la origina;
+el contrato de salida de las Recomendaciones;
+los requisitos de trazabilidad;
+las condiciones de determinismo de la formulaci�n.
+
+Esta especificaci�n no define:
+
+la evaluaci�n de Evidencias o Hip�tesis;
+la formulaci�n o evaluaci�n de Diagn�sticos;
+la determinaci�n de prioridades u ordenaci�n final de las Recomendaciones.
+3. Relaci�n con la arquitectura
+
+Este componente est� definido en:
+
+DEC-0002 � Arquitectura del Modelo de Razonamiento.
+SPEC-0007 � Especificaci�n del Diagn�stico.
+
+La presente especificaci�n desarrolla el comportamiento del componente sin modificar su responsabilidad arquitect�nica.
+
+4. Entradas
+
+La entrada del componente es el conjunto de Diagn�sticos procedentes de la fase de Diagn�stico (SPEC-0007).
+
+Cada Diagn�stico recibido deber� contener, como m�nimo:
+
+identificador un�voco del Diagn�stico;
+declaraci�n formal de la condici�n o estado t�cnico identificado;
+grado de certeza e incertidumbre determinado por las reglas de Diagn�stico, cuando dicho atributo forme parte del contrato del Diagn�stico;
+trazabilidad hacia las Hip�tesis Evaluadas que lo sustentan.
+
+El Sistema de Recomendaciones utilizar� los Diagn�sticos como fuente formal de las condiciones t�cnicas sobre las que podr� formular acciones.
+
+5. Contrato de entrada
+
+Toda la entrada del componente deber� proceder exclusivamente de la fase de Diagn�stico (SPEC-0007).
+
+El componente no utilizar� directamente Informaci�n Primaria, Informaci�n Derivada, Evidencias ni Hip�tesis que no est�n formalmente integradas y sintetizadas dentro de un Diagn�stico.
+
+El componente no modificar�, reevaluar� ni alterar� las conclusiones emitidas por la fase de Diagn�stico.
+
+El componente no utilizar� directamente las Evidencias ni las Hip�tesis para establecer o modificar la justificaci�n del Diagn�stico recibido.
+
+Cuando un Diagn�stico no permita determinar una acci�n conforme a las reglas de recomendaci�n disponibles, el componente deber� declarar la ausencia de una Recomendaci�n aplicable.
+
+6. Salidas
+
+La salida del componente es el conjunto de Recomendaciones Formuladas.
+
+Cada Recomendaci�n estar� vinculada al Diagn�stico que la origina.
+
+La salida de esta fase podr� ser utilizada posteriormente por el mecanismo de Priorizaci�n definido por el sistema.
+
+7. Contrato de salida
+
+Toda Recomendaci�n Formulada deber� cumplir estrictamente las siguientes condiciones:
+
+identificador un�voco de la Recomendaci�n;
+vinculaci�n directa y expl�cita con el identificador del Diagn�stico que la origina;
+descripci�n clara y precisa de la acci�n t�cnica propuesta;
+tipo de acci�n;
+estimaci�n del impacto esperado y riesgo operacional de la medida, cuando estos atributos est�n definidos por la regla de recomendaci�n aplicable;
+atributos necesarios para permitir su posterior priorizaci�n, sin determinar el orden final de salida.
+
+Toda Recomendaci�n deber� conservar la trazabilidad hacia el Diagn�stico que la origina.
+
+8. Responsabilidades
+
+El componente deber�:
+
+asociar a cada Diagn�stico las reglas de recomendaci�n t�cnica aplicables;
+formular propuestas de acci�n concretas, viables y t�cnicamente justificadas;
+derivar la trazabilidad de la Recomendaci�n directamente desde el Diagn�stico origen;
+incluir los atributos definidos por la regla de recomendaci�n para describir su utilidad, esfuerzo, impacto o riesgo;
+garantizar que una misma condici�n diagn�stica y un mismo cat�logo de reglas produzcan siempre las mismas propuestas de acci�n.
+9. Reglas de funcionamiento
+
+El Sistema de Recomendaciones aplicar� un mapeo declarativo y determinista entre Diagn�sticos y acciones t�cnico-operativas.
+
+Una Recomendaci�n solo podr� ser emitida cuando una regla de recomendaci�n aplicable encuentre sustento suficiente en el Diagn�stico recibido.
+
+Si un Diagn�stico requiere m�ltiples acciones para su resoluci�n completa, el componente formular� cada acci�n como una Recomendaci�n independiente, vinculada al mismo identificador de Diagn�stico.
+
+La formulaci�n de una Recomendaci�n no podr� modificar el Diagn�stico que la origina.
+
+Cuando un Diagn�stico no satisfaga las condiciones de aplicaci�n de ninguna regla de recomendaci�n, no se formular� una Recomendaci�n basada en dicho Diagn�stico.
+
+10. Invariantes
+
+Durante toda la ejecuci�n del componente deber�n cumplirse de forma estricta las siguientes propiedades:
+
+toda Recomendaci�n estar� trazada directamente a un Diagn�stico origen;
+el componente nunca alterar� ni reevaluar� las conclusiones de la fase de Diagn�stico;
+el componente nunca determinar� el orden o prioridad final de salida de las Recomendaciones;
+la falta de una acci�n t�cnica aplicable ante un Diagn�stico no invalidar� el Diagn�stico previo;
+ninguna Recomendaci�n podr� formularse mediante reglas no definidas por el sistema;
+una Recomendaci�n no podr� introducir una conclusi�n diagn�stica que no est� presente en el Diagn�stico origen.
+11. Restricciones
+
+El componente no deber�:
+
+reevaluar las Evidencias o la validez de las Hip�tesis;
+formular Diagn�sticos adicionales;
+ordenar, filtrar por importancia o descartar Recomendaciones por motivos de prioridad global;
+prescribir acciones arbitrarias que no tengan una justificaci�n directa en una regla de recomendaci�n aplicable;
+modificar las conclusiones del Diagn�stico utilizado como entrada.
+12. Errores y situaciones excepcionales
+
+Cuando un Diagn�stico no disponga de ninguna regla de recomendaci�n aplicable en el cat�logo del sistema, el componente registrar� la condici�n y emitir� una declaraci�n expl�cita de ausencia de Recomendaci�n aplicable.
+
+La existencia de Recomendaciones potencialmente incompatibles asociadas a Diagn�sticos concurrentes deber� preservarse expl�citamente para su tratamiento posterior conforme al mecanismo de priorizaci�n o resoluci�n definido por el sistema.
+
+La ausencia de una Recomendaci�n aplicable no deber� interpretarse como ausencia o invalidez del Diagn�stico que la origin�.
+
+13. Propiedades
+
+El componente de Recomendaciones deber� ser:
+
+Prescriptivo: describe acciones t�cnico-operativas concretas y comprensibles.
+Trazable: toda Recomendaci�n remite de forma directa a un Diagn�stico determinado.
+Determinista: ante un mismo Diagn�stico y cat�logo de reglas, generar� id�ntico conjunto de Recomendaciones.
+Priorizable: aporta los atributos definidos para permitir la posterior determinaci�n de su prioridad, sin asumir el ordenamiento.
+14. Criterios de validaci�n
+
+La especificaci�n se considerar� cumplida cuando:
+
+toda Recomendaci�n formulada est� expl�citamente vinculada a un Diagn�stico origen existente;
+ninguna Recomendaci�n modifique o reeval�e las conclusiones del Diagn�stico;
+no existan reglas de ordenaci�n o determinaci�n de prioridad final dentro de este componente;
+la trazabilidad desde la Recomendaci�n hasta el Diagn�stico origen sea completa e ininterrumpida;
+todas las salidas cumplan el contrato de estructura y metadatos definido;
+ante una misma entrada y un mismo cat�logo de reglas se produzca el mismo conjunto de Recomendaciones.
+15. Observaciones
+
+El Sistema de Recomendaciones responde formalmente a la pregunta:
+
+�Qu� acciones t�cnico-operativas pueden contemplarse para corregir, mitigar u optimizar la condici�n identificada?
+
+La determinaci�n del orden en que dichas acciones deban ejecutarse o presentarse no forma parte de esta especificaci�n.
+
+16. Documentos relacionados
+DEC-0002 � Arquitectura del Modelo de Razonamiento.
+SPEC-0007 � Especificaci�n del Diagn�stico.
+## Recomendaciones vigentes (21/11/2026)
+
+Las recomendaciones que puede emitir el código actual son REC-VRAM-001,
+activada por R-0001, y REC-SYSTEM-001, activada por R-0008. La primera propone
+una prueba controlada de ajustes de texturas/calidad; la segunda revisar los
+procesos y, si se necesita validar actividad de paginación, registrar fallos
+de página duros por segundo. El porcentaje de uso del archivo de paginación no
+es una medida de actividad de lectura/escritura.
+
+No está activa una recomendación de falta de RAM por R-0002. La recomendación
+REC-CPU-001 descrita en versiones anteriores de este documento no está activa:
+alcanzar un límite térmico es una observación y no confirma throttling. Fuente
+canónica de ejecución: `metrics/recomendations.py`.

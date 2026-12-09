@@ -1,0 +1,116 @@
+# 02 - Principios Fundamentales
+
+## 1. Principio de información primaria
+
+HWiNFO proporciona información primaria sobre el estado y comportamiento del sistema.
+
+La información primaria constituye el punto de partida del razonamiento.
+
+El analizador no deberá atribuir a HWiNFO capacidades de diagnóstico que no forman parte de la información recibida.
+
+## 2. Principio de preservación
+
+La información primaria deberá conservar su significado original.
+
+Las transformaciones realizadas por el sistema deberán ser trazables.
+
+Una transformación no deberá alterar silenciosamente el significado de un dato.
+
+## 3. Principio de derivación objetiva
+
+La información derivada deberá obtenerse mediante operaciones objetivas y reproducibles.
+
+Toda métrica derivada deberá poder relacionarse con los datos utilizados para calcularla.
+
+## 4. Principio de aplicabilidad
+
+La presencia física de una métrica en la telemetría no implica que dicha métrica sea aplicable al diagnóstico.
+
+La aplicabilidad depende del contexto de la sesión.
+
+Una métrica no aplicable deberá quedar fuera del razonamiento que dependa de ella.
+
+## 5. Principio de contexto
+
+Los datos deberán interpretarse dentro del contexto operacional en el que fueron obtenidos.
+
+El mismo valor puede tener significados diferentes dependiendo del tipo de carga.
+
+Por esta razón, el sistema deberá determinar el contexto de carga antes de utilizar determinadas métricas de rendimiento.
+
+## 6. Principio de evidencia
+
+Una evidencia deberá ser objetiva, verificable y trazable.
+
+La evidencia deberá servir para respaldar o refutar una hipótesis.
+
+Una observación que no contribuya al razonamiento no deberá convertirse artificialmente en evidencia.
+
+## 7. Principio de separación de hipótesis
+
+Una hipótesis representa una proposición técnica provisional. Puede expresar una explicación diagnóstica o una observación verificable de telemetría. Una proposición observacional no afirma por sí sola una causa ni un mecanismo.
+
+Una hipótesis no constituye un diagnóstico.
+
+Las hipótesis deberán permanecer separadas de su evaluación.
+
+## 8. Principio de evaluación independiente
+
+La evaluación deberá analizar las evidencias relacionadas con una hipótesis y determinar el grado en que dichas evidencias la respaldan o contradicen.
+
+La evaluación no deberá modificar arbitrariamente el significado de la hipótesis.
+
+## 9. Principio de diagnóstico
+
+El diagnóstico deberá construirse a partir de hipótesis evaluadas.
+
+El diagnóstico no deberá utilizar una hipótesis sin evaluar como si fuera una conclusión confirmada.
+
+## 10. Principio de causalidad
+
+La correlación entre dos observaciones no constituye por sí misma una relación causal.
+
+Una relación causal deberá estar respaldada por la evidencia disponible y por las reglas del modelo de razonamiento.
+
+## 11. Principio de incertidumbre
+
+La incertidumbre deberá conservarse cuando la evidencia disponible no permita una conclusión suficientemente sólida.
+
+El sistema deberá poder representar:
+
+* evidencia suficiente;
+* evidencia insuficiente;
+* hipótesis no evaluable;
+* diagnóstico no concluyente.
+
+## 12. Principio de trazabilidad completa
+
+Toda conclusión deberá poder recorrer la cadena:
+
+Información primaria
+→ Información derivada
+→ Evidencia
+→ Hipótesis
+→ Evaluación
+→ Diagnóstico
+→ Recomendación
+
+Cuando una fase no sea necesaria para un caso concreto, deberá quedar claro por qué no resulta aplicable.
+
+## 13. Principio de reproducibilidad
+
+Una misma entrada analizada bajo las mismas reglas deberá producir resultados equivalentes.
+
+Las reglas de análisis deberán ser deterministas siempre que la naturaleza del problema lo permita.
+
+## 14. Principio de separación arquitectónica
+
+Los componentes deberán intercambiar información mediante estructuras con significado definido.
+
+Un componente no deberá depender de detalles internos de otro componente cuando exista una interfaz conceptual definida.
+
+## 15. Principio de documentación
+
+Toda regla arquitectónica relevante deberá estar documentada.
+
+La implementación no deberá convertirse en la única fuente de conocimiento sobre el funcionamiento del sistema.

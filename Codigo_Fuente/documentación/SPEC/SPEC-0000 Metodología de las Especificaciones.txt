@@ -1,0 +1,207 @@
+# SPEC-0000 - Metodología de las Especificaciones
+
+## Estado
+
+Aprobado.
+
+---
+
+# 1. Objetivo
+
+Este documento define la finalidad, alcance, estructura y principios que deben cumplir todas las Especificaciones (SPEC) del proyecto.
+
+Las Especificaciones constituyen la documentación normativa que describe el comportamiento de los componentes definidos por la arquitectura.
+
+Toda especificación que requiera trazabilidad deberá definir explícitamente las garantías de reconstrucción y verificabilidad que cualquier implementación deberá satisfacer, sin imponer el mecanismo técnico utilizado para ello.
+
+---
+
+# 2. Finalidad
+
+Una Especificación tiene como finalidad definir de forma precisa, verificable y no ambigua el comportamiento de un componente arquitectónico.
+
+Las Especificaciones permiten que una implementación pueda desarrollarse respetando la arquitectura establecida por los DEC sin introducir ambigüedades en su comportamiento.
+
+---
+
+# 3. Alcance
+
+Las Especificaciones describen exclusivamente el comportamiento de un componente arquitectónico.
+
+Pueden definir, entre otros aspectos:
+
+* entradas;
+* salidas;
+* transformaciones;
+* reglas;
+* validaciones;
+* restricciones;
+* condiciones de funcionamiento;
+* contratos;
+* garantías;
+* responsabilidades;
+* comportamiento esperado.
+
+Las Especificaciones no modifican la arquitectura del proyecto.
+
+---
+
+# 4. Relación con los DEC
+
+Los DEC y las Especificaciones son documentos complementarios.
+
+Los DEC definen la arquitectura del proyecto.
+
+Las Especificaciones desarrollan el comportamiento de los componentes definidos por dicha arquitectura.
+
+Una Especificación nunca puede contradecir un DEC aprobado.
+
+Si durante el desarrollo de una Especificación se detecta la necesidad de modificar la arquitectura, dicha modificación deberá realizarse mediante un nuevo DEC o mediante la revisión del DEC correspondiente.
+
+---
+
+# 5. Naturaleza normativa
+
+Las Especificaciones son documentación normativa.
+
+Su contenido constituye la referencia oficial para el desarrollo, validación y mantenimiento de los componentes que describen.
+
+---
+
+# 6. Estructura general
+
+Todas las Especificaciones deberán seguir una estructura homogénea.
+
+La estructura de una Especificación se compone de dos tipos de apartados:
+
+## Apartados estructurales
+
+Definen el contexto y el papel del componente dentro de la arquitectura.
+
+Entre ellos podrán encontrarse:
+
+- Objetivo.
+- Alcance.
+- Relación con la arquitectura.
+- Entradas.
+- Salidas.
+
+## Apartados normativos
+
+Definen las obligaciones, restricciones, garantías y propiedades que toda implementación deberá cumplir.
+
+Entre ellos podrán encontrarse:
+
+- Contrato de entrada.
+- Contrato de salida.
+- Responsabilidades.
+- Reglas de funcionamiento.
+- Restricciones.
+- Invariantes.
+- Garantías.
+- Cadena de procesamiento.
+- Errores y situaciones excepcionales.
+- Propiedades.
+- Criterios de validación.
+
+Cada Especificación incorporará únicamente aquellos apartados necesarios para definir completamente el comportamiento del componente, evitando redundancias entre ellos.
+
+---
+
+# 7. Nivel de detalle
+
+Las Especificaciones deberán describir el comportamiento con el suficiente nivel de detalle para que distintas implementaciones produzcan resultados funcionalmente equivalentes.
+
+No deben limitarse a describir conceptos generales ni contener explicaciones puramente teóricas.
+
+---
+
+# 8. Especificación por contrato
+
+Las Especificaciones definen contratos observables entre componentes arquitectónicos.
+
+Estos contratos establecen las garantías que cualquier implementación deberá cumplir independientemente de la tecnología, algoritmo o estructura de datos utilizada.
+
+Una Especificación describe el comportamiento observable del componente, no su implementación interna.
+
+---
+
+# 9. Independencia de la implementación
+
+Las Especificaciones no describen código.
+
+No definen algoritmos concretos, estructuras de datos, lenguajes de programación ni decisiones de implementación.
+
+Formará parte de la Especificación todo comportamiento cuya modificación altere el comportamiento observable del componente arquitectónico.
+
+Las decisiones que únicamente afecten a la forma de implementar dicho comportamiento pertenecen al diseño o a la implementación y no deberán incorporarse a la Especificación.
+
+Una misma Especificación deberá poder implementarse utilizando tecnologías diferentes obteniendo el mismo comportamiento observable.
+
+---
+
+# 10. Trazabilidad
+
+Toda Especificación deberá indicar el componente arquitectónico al que pertenece.
+
+Asimismo, deberá poder relacionarse con el DEC que define dicho componente.
+
+Esta relación garantiza la coherencia entre arquitectura y comportamiento.
+
+---
+
+# 11. Evolución
+
+Las Especificaciones podrán revisarse cuando sea necesario ampliar, corregir o precisar el comportamiento de un componente.
+
+Si una modificación afecta a la arquitectura del proyecto, dicha modificación deberá realizarse previamente mediante el correspondiente DEC.
+
+---
+
+# 12. Principios
+
+Todas las Especificaciones deberán cumplir los siguientes principios:
+
+* precisión;
+* claridad;
+* verificabilidad;
+* coherencia con la arquitectura;
+* independencia tecnológica;
+* ausencia de ambigüedad;
+* consistencia terminológica.
+
+---
+
+# 13. Cadena de procesamiento
+
+Cuando la responsabilidad de un componente requiera la ejecución de múltiples etapas consecutivas, estas se estructurarán como una cadena de procesamiento.
+
+Una cadena de procesamiento es la secuencia ordenada de fases internas mediante las cuales un componente implementa las responsabilidades definidas por su especificación.
+
+Las fases que componen una cadena de procesamiento no constituyen componentes arquitectónicos independientes ni poseen especificaciones propias. Forman parte del comportamiento de un único componente y están íntegramente gobernadas por la SPEC correspondiente.
+
+Las fases de una cadena de procesamiento forman parte de la Especificación cuando su existencia, orden o responsabilidades afectan al comportamiento observable del componente.
+
+Las decisiones relativas a algoritmos, estructuras de datos, técnicas de implementación o mecanismos internos empleados por cada fase no forman parte de la Especificación.
+
+La descomposición de un componente en una cadena de procesamiento tendrá como finalidad mejorar la claridad, modularidad, mantenibilidad y trazabilidad del proceso, sin alterar las responsabilidades arquitectónicas definidas para dicho componente.
+
+La existencia de una cadena de procesamiento dentro de un componente no modifica su responsabilidad arquitectónica, sino únicamente la organización interna necesaria para implementar el comportamiento definido por la Especificación.
+
+---
+
+# 14. Consecuencias
+
+La existencia de una Especificación garantiza que el comportamiento esperado de un componente se encuentra definido de forma explícita.
+
+Las implementaciones deberán ajustarse a la Especificación correspondiente.
+
+Cuando exista discrepancia entre una implementación y una Especificación aprobada, prevalecerá la Especificación.
+
+---
+
+# 15. Documentos relacionados
+
+* DEC-0001 - Arquitectura Dirigida por Especificaciones.
+* DEC-0002 - Arquitectura del Modelo de Razonamiento.
+* DEC-0003 - Definición Formal de los Conceptos Arquitectónicos.

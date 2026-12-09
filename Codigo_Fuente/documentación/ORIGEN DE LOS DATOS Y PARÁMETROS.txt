@@ -1,0 +1,65 @@
+ORIGEN DE LOS DATOS Y PARÁMETROS
+=================================
+
+Este documento describe de forma separada la procedencia y el método de obtención de los parámetros de referencia utilizados por el analizador. La trazabilidad detallada se conserva internamente en los resultados del sistema.
+
+PARÁMETROS
+----------
+
+RAM_CAPACITY
+Origen: tools/Hardware_Raw.json, información de los módulos de memoria y sus capacidades.
+
+VRAM_CAPACITY
+Origen: tools/Hardware_Raw.json, DedicatedVideoMemoryBytes de la GPU identificada.
+
+CPU_TJUNCTION_LIMIT
+Origen: especificación del fabricante Intel para el procesador identificado.
+
+GPU_EDGE_LIMIT
+Origen: telemetría HWiNFO de temperatura de GPU y porcentaje de límite térmico. Para cada muestra válida se obtiene T / (P / 100) y se utiliza la mediana de las muestras emparejadas. No se introduce una cifra genérica.
+
+GPU_HOTSPOT_LIMIT
+Origen: telemetría HWiNFO de temperatura Hotspot/Junction y porcentaje de límite térmico. Se aplica el mismo procedimiento de resolución mediante las muestras emparejadas.
+
+REFRESH_RATE
+Origen: tools/Hardware_Raw.json, frecuencia de actualización detectada para la pantalla utilizada.
+
+FPS_TARGET Y FPS_LIMIT
+----------------------
+No se intentan resolver automáticamente. El FPS observado pertenece a la telemetría de la captura, pero un límite u objetivo configurado por el usuario no puede determinarse de forma fiable a partir de los FPS observados. Si el usuario conoce ese dato, puede aportarlo como contexto externo.
+
+TELEMETRÍA
+----------
+La telemetría procede del archivo CSV generado por HWiNFO. El resolvedor de sensores asigna las columnas reales a los conceptos internos utilizados por el analizador.
+
+La captura puede abrirse desde una ruta absoluta situada fuera de la carpeta
+del proyecto. El informe de diagnóstico y el de trazabilidad se escriben junto
+al CSV de entrada.
+
+MÉTRICAS DE CONTEXTO DE MEMORIA
+-------------------------------
+RAM utilizada, P95 y máximo: sensores de memoria física utilizados de HWiNFO.
+RAM física disponible, mínimo y P05: sensor de memoria física disponible de
+HWiNFO, cuando está presente.
+Memoria comprometida, punto de máximo uso, P95 del uso y margen P05: canales
+de memoria comprometida y disponible del límite de compromiso de Windows,
+emparejados por muestra. Este margen no equivale a RAM física disponible.
+VRAM: sensor seleccionado de memoria de vídeo de HWiNFO y capacidad resuelta
+de `Hardware_Raw.json`. El informe cuenta además las muestras dentro de 50 MB
+de esa capacidad; P95 y máximo se presentan por separado.
+
+COBERTURA Y EVENTOS TEMPORALES
+------------------------------
+La cobertura de una serie se calcula a partir de muestras finitas frente al
+total de muestras del periodo analizado. Si no se dispone del recuento o la
+serie no está completa, ciertas reglas basadas en extremos o percentiles
+quedan `NO_EVALUABLE`.
+
+La detección de episodios usa `Frame Time Presented (99%) [ms]` cuando existe
+el canal; si no, utiliza `Frame Time Presented (avg) [ms]`. Los episodios
+agrupan muestras HWiNFO consecutivas por encima de 100 ms; no representan una
+secuencia de tiempos por fotograma ni identifican causalidad.
+
+PRINCIPIO GENERAL
+-----------------
+Si un parámetro no puede resolverse mediante una fuente objetiva y trazable, permanece sin resolver. El analizador no sustituye la ausencia de información por valores genéricos ni convierte una inferencia en una especificación del fabricante.

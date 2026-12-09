@@ -1,0 +1,68 @@
+# 06 - Motor Causal
+
+## 1. Propósito
+
+El Motor Causal establece y analiza relaciones entre observaciones, evidencias e hipótesis con el objetivo de determinar explicaciones técnicamente justificadas.
+
+## 2. Distinción entre correlación y causalidad
+
+La coincidencia temporal o estadística entre dos variables no constituye por sí misma una relación causal.
+
+Una relación causal requiere evidencia suficiente y una regla de interpretación válida.
+
+## 3. Cadena causal
+
+Las relaciones causales deberán expresarse mediante una cadena lógica:
+
+Observación
+→ Evidencia
+→ Hipótesis causal
+→ Evaluación
+→ Conclusión
+
+## 4. Hipótesis causales
+
+Una hipótesis causal representa una posible explicación de un comportamiento observado.
+
+Debe ser:
+
+* explícita;
+* trazable;
+* evaluable;
+* compatible con las evidencias disponibles.
+
+## 5. Evidencias necesarias
+
+Las relaciones causales deberán utilizar evidencias relevantes para la relación que se pretende establecer.
+
+Una métrica aislada no deberá utilizarse como explicación universal de un comportamiento.
+
+## 6. Exclusión de causas
+
+Una hipótesis también puede resultar debilitada cuando las evidencias disponibles contradicen sus predicciones.
+
+La exclusión de una causa deberá expresarse de forma proporcional a la fuerza de la evidencia.
+
+## 7. Limitación causal
+
+Cuando la información no permita establecer una relación causal suficiente, el sistema deberá conservar la hipótesis como no demostrada o no evaluable.
+
+## 8. Trazabilidad causal
+
+Toda relación causal utilizada en un diagnóstico deberá poder remontarse a las evidencias que la sustentan.
+
+## 9. Independencia
+
+El Motor Causal no deberá modificar los datos originales.
+
+No deberá transformar una correlación en causalidad sin una regla explícita.
+
+## 10. Contexto
+
+Las relaciones causales deberán interpretarse dentro del Perfil de Carga correspondiente.
+
+Una relación válida en una carga interactiva no deberá asumirse automáticamente válida en una carga sostenida de procesamiento.
+
+## 11. Resultado
+
+El Motor Causal proporciona relaciones causales evaluables que pueden ser utilizadas por las fases de evaluación y diagnóstico.

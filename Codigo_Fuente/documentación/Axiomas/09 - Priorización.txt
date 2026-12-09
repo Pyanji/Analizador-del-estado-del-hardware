@@ -1,0 +1,75 @@
+# 09 - Priorización
+
+## 1. Propósito
+
+El Sistema de Priorización determina la prioridad y el orden relativo de las Recomendaciones que recibe, utilizando exclusivamente los criterios de priorización definidos por este componente.
+
+La Priorización no formula Hipótesis, no genera Diagnósticos y no genera Recomendaciones.
+
+Su responsabilidad se limita a determinar la prioridad y el orden relativo de las Recomendaciones recibidas.
+
+## 2. Objetivo
+
+La prioridad deberá reflejar la importancia práctica del problema y no únicamente la magnitud de una métrica.
+
+## 3. Factores
+
+La priorización podrá considerar:
+
+* severidad;
+* impacto;
+* frecuencia;
+* persistencia;
+* confianza del diagnóstico;
+* evidencia disponible;
+* posibilidad de intervención;
+* riesgo asociado.
+
+Los pesos concretos deberán establecerse mediante reglas documentadas.
+
+## 4. Severidad
+
+La severidad representa la importancia técnica del problema observado.
+
+No deberá confundirse con la confianza del diagnóstico.
+
+## 5. Confianza
+
+La confianza representa la solidez de la conclusión obtenida a partir de la evidencia disponible.
+
+Un problema puede ser grave pero estar débilmente demostrado.
+
+También puede existir un problema de menor gravedad cuya evidencia sea muy sólida.
+
+## 6. Separación entre severidad y confianza
+
+La priorización deberá mantener separadas:
+
+* importancia del problema;
+* seguridad de la conclusión.
+
+## 7. Aplicabilidad
+
+No se deberá priorizar una anomalía derivada de una métrica declarada como no aplicable.
+
+## 8. Relación con las recomendaciones
+
+El Sistema de Priorización recibe las Recomendaciones generadas por el Sistema de Recomendaciones.
+
+La Priorización determina su prioridad y orden relativo conforme a los criterios definidos para este componente.
+
+La Priorización no modifica el contenido técnico de las Recomendaciones ni del Diagnóstico del que proceden.
+
+La prioridad asignada deberá poder justificarse mediante los criterios definidos por el Sistema de Priorización.
+
+## 9. Trazabilidad
+
+Toda prioridad deberá poder explicarse mediante los factores que la determinaron.
+
+## 10. Resultado
+
+El resultado de la Priorización será un conjunto ordenado de Recomendaciones con su prioridad correspondiente.
+
+Cada prioridad deberá disponer de una justificación suficiente para explicar su posición relativa conforme a los factores y reglas definidos por el Sistema de Priorización.
+
+La Priorización no modificará el contenido técnico de las Recomendaciones ni del Diagnóstico del que proceden.

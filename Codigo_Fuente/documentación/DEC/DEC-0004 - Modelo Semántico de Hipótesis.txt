@@ -1,0 +1,127 @@
+# DEC-0004 - Modelo Semántico de Hipótesis
+
+## Estado
+
+Aprobado.
+
+---
+
+# 1. Objetivo
+
+Definir el modelo semántico de las Hipótesis dentro de la arquitectura del sistema, estableciendo su naturaleza, significado, propiedades y relaciones con el resto de los conceptos arquitectónicos.
+
+---
+
+# 2. Motivación
+
+Las Hipótesis constituyen el elemento central del proceso de razonamiento del sistema.
+
+Su correcta definición semántica resulta imprescindible para garantizar una separación precisa entre la formulación de Hipótesis, su evaluación, la generación de Diagnósticos y la emisión de Recomendaciones.
+
+La ausencia de un modelo semántico explícito podría provocar interpretaciones ambiguas acerca de su significado y responsabilidades dentro de la arquitectura.
+
+---
+
+# 3. Modelo semántico
+
+Dentro de la arquitectura del sistema, una Hipótesis representa una proposición técnica formulada a partir de las Evidencias disponibles.
+
+Su finalidad consiste en expresar una proposición técnica susceptible de evaluación conforme a las reglas definidas por la arquitectura. Puede ser diagnóstica y plantear una explicación posible, o ser observacional y describir una condición de telemetría. Una proposición observacional no afirma por sí sola una explicación, mecanismo o causa.
+
+Una vez formulada, una Hipótesis constituye una entidad semántica independiente de los procesos que posteriormente actúan sobre ella, como su evaluación o su utilización durante el diagnóstico.
+
+Las Hipótesis representan posibilidades técnicas fundamentadas en las Evidencias disponibles, sin establecer por sí mismas un juicio sobre su plausibilidad, validez o prioridad respecto de otras Hipótesis.
+
+Como consecuencia, múltiples Hipótesis podrán coexistir simultáneamente cuando existan Evidencias que fundamenten su formulación.
+
+---
+
+# 4. Definición formal
+
+Una Hipótesis se define como una proposición técnica acerca del estado, condición o comportamiento del sistema, formulada a partir de las Evidencias disponibles y susceptible de evaluación conforme a las reglas del sistema. Puede describir una observación o proponer una explicación; solo esta última clase tiene contenido explicativo o causal.
+
+---
+
+# 5. Propiedades semánticas
+
+Toda Hipótesis definida dentro de la arquitectura deberá cumplir las siguientes propiedades semánticas:
+
+- Constituye una proposición técnica y no un Diagnóstico, una Evidencia o una Recomendación.
+
+- Expresa una posibilidad técnicamente fundamentada en las Evidencias disponibles en el momento de su formulación.
+
+- Es susceptible de evaluación conforme a las reglas definidas por el sistema.
+
+- Conserva íntegramente su contenido proposicional durante todo el proceso de razonamiento.
+
+- Mantiene trazabilidad completa respecto de las Evidencias que justifican su formulación.
+
+- Puede coexistir con otras Hipótesis mientras no exista una restricción arquitectónica que lo impida.
+
+- Su existencia es independiente del resultado de su evaluación y del Diagnóstico finalmente emitido.
+
+- Constituye la unidad semántica sobre la que opera el proceso de razonamiento del sistema.
+
+---
+
+# 6. Relación con las Evidencias
+
+Las Hipótesis se formulan exclusivamente a partir de las Evidencias disponibles.
+
+Las Evidencias constituyen el fundamento objetivo que permite justificar la formulación de una Hipótesis.
+
+Una misma Evidencia podrá contribuir a la formulación de múltiples Hipótesis.
+
+Del mismo modo, una Hipótesis podrá fundamentarse en una o varias Evidencias.
+
+Toda Hipótesis deberá mantener trazabilidad completa hacia las Evidencias que justifican su formulación.
+
+---
+
+# 7. Relación con la Evaluación
+
+La Evaluación constituye el proceso encargado de analizar las Hipótesis formuladas.
+
+La Evaluación no modifica la naturaleza semántica de las Hipótesis ni su contenido proposicional.
+
+Su finalidad consiste en determinar la consistencia lógica de cada Hipótesis, analizar el balance probatorio de las Evidencias asociadas y obtener una evaluación cuantificada conforme a las reglas definidas por el sistema.
+
+Como resultado de este proceso se obtienen Hipótesis evaluadas, que conservan íntegramente la identidad semántica y la trazabilidad de las Hipótesis de origen.
+
+---
+
+# 8. Relación con el Diagnóstico
+
+El Diagnóstico constituye el proceso encargado de interpretar el conjunto de Hipótesis evaluadas para determinar la explicación técnica que mejor representa el estado del sistema.
+
+El Diagnóstico no formula nuevas Hipótesis ni modifica el contenido proposicional de las Hipótesis evaluadas.
+
+Su función consiste en utilizar la información disponible para construir el resultado final del razonamiento conforme a las reglas definidas por la arquitectura.
+
+---
+
+# 9. Consecuencias arquitectónicas
+
+La definición semántica de las Hipótesis establece una separación explícita entre los distintos componentes del proceso de razonamiento.
+
+Como consecuencia:
+
+- La formulación de Hipótesis constituye una responsabilidad independiente de su evaluación.
+
+- La evaluación de Hipótesis constituye una responsabilidad independiente de la generación del Diagnóstico.
+
+- El Diagnóstico constituye una interpretación del conjunto de Hipótesis evaluadas y no un mecanismo de formulación o modificación de Hipótesis.
+
+- La trazabilidad de las Hipótesis deberá preservarse durante todo el proceso de razonamiento.
+
+- La evolución de las reglas de formulación, evaluación o diagnóstico podrá realizarse de forma independiente sin alterar el significado semántico de las Hipótesis.
+
+---
+
+# 10. Documentos relacionados
+
+- DEC-0002 - Arquitectura del Modelo de Razonamiento.
+- DEC-0003 - Definición Formal de los Conceptos Arquitectónicos.
+- SPEC-0004 - Formulación de Hipótesis.
+- SPEC-0005 - Evaluación de Hipótesis.
+- SPEC-0006 - Diagnóstico.

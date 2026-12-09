@@ -1,0 +1,114 @@
+SPEC-0007 – Especificación del Diagnóstico
+Estado
+Borrador.
+
+1. Objetivo
+Definir el comportamiento del componente de Diagnóstico, responsable de interpretar el conjunto de hipótesis evaluadas para determinar el estado de salud y funcionamiento del sistema.
+Este componente no evalúa hipótesis aisladas, no calcula métricas de telemetría ni genera recomendaciones de acción.
+
+2. Alcance
+El Diagnóstico constituye la séptima fase del Modelo de Razonamiento. 
+Su responsabilidad consiste exclusivamente en analizar la consistencia conjunta, interrelación y grado de confirmación de las hipótesis evaluadas para emitir diagnósticos formalmente fundamentados.
+
+3. Relación con la arquitectura
+
+Este componente está definido en:
+
+* DEC-0002 – Arquitectura del Modelo de Razonamiento.
+* SPEC-0006 – Evaluación de Hipótesis.
+
+La presente especificación desarrolla el comportamiento del componente sin modificar su responsabilidad arquitectónica.
+
+4. Entradas
+La entrada del componente es el conjunto de Hipótesis Evaluadas procedentes de la fase de Evaluación de Hipótesis (SPEC-0006). 
+Cada Hipótesis Evaluada recibida contendrá, entre otros elementos:
+* la hipótesis original y su identificador unívoco;
+* el estado de evaluación asignado (RESPALDADA, PARCIALMENTE_RESPALDADA, CONTRADICHA, INSUFICIENTEMENTE_SUSTENTADA, NO_EVALUABLE); 
+* la relación de evidencias que la respaldan o la contradicen; 
+* la trazabilidad disponible desde la Hipótesis Evaluada hasta las Evidencias que sustentan el resultado de evaluación.
+
+El componente de Diagnóstico utilizará las Hipótesis Evaluadas como fuente formal del resultado de evaluación de los supuestos técnicos considerados por el sistema.
+
+5. Contrato de entrada
+Toda la entrada del componente deberá proceder exclusivamente de la fase de Evaluación de Hipótesis (SPEC-0006). 
+El componente no utilizará directamente información primaria, información derivada ni evidencias sin que estas hayan sido formalizadas e integradas previamente dentro del proceso de evaluación de hipótesis. 
+El componente no modificará, reevaluará ni alterará los estados asignados a las hipótesis por la fase anterior. 
+
+6. Salidas
+La salida del componente es un conjunto de Diagnósticos o una declaración explícita de ausencia de diagnóstico cuando las condiciones definidas para su emisión no se satisfagan.
+Constituye la entrada directa del componente Sistema de Recomendaciones (SPEC-0008). 
+
+7. Contrato de salida
+Todo Diagnóstico emitido deberá cumplir estrictamente las siguientes condiciones:
+* identificador unívoco del diagnóstico;
+* declaración clara de la condición o fallo técnico diagnosticado;
+* declaración explícita del grado de certeza e incertidumbre determinado por las reglas de diagnóstico;
+* relación explícita de las Hipótesis Evaluadas que lo sustentan;
+* trazabilidad ininterrumpida hacia las evidencias que justifican dichas hipótesis; 
+* indicación formal de las limitaciones de alcance o incertidumbres subsistentes.
+Una hipótesis evaluada como RESPALDADA por sí sola no constituye un Diagnóstico salvo que la regla semántica de diagnóstico así lo explicite para ese patrón específico. 
+
+8. Responsabilidades
+El componente deberá:
+* analizar patrones y combinaciones coherentes de hipótesis evaluadas;
+* identificar y tratar las incompatibilidades entre Hipótesis Evaluadas conforme a las reglas de diagnóstico definidas, sin modificar los resultados asignados por SPEC-0006;
+* sintetizar el estado técnico global a partir de hallazgos atomizados;
+* declarar formalmente la presencia de fallos, degradaciones, cuellos de botella o condiciones normales de funcionamiento;
+* garantizar la trazabilidad completa desde la conclusión diagnóstica hasta sus evidencias origen; 
+* preservar la incertidumbre cuando las hipótesis evaluadas no sean concluyentes. 
+
+9. Reglas de funcionamiento
+El componente de Diagnóstico aplicará lógica combinatoria declarativa sobre las hipótesis evaluadas.
+Un diagnóstico sólo podrá ser emitido si se satisfacen de forma estricta las reglas de suficiencia diagnóstica definidas para dicho patrón.
+Si dos o más Hipótesis Evaluadas como RESPALDADA son mutuamente excluyentes en el plano físico o arquitectónico, el componente deberá declarar explícitamente la existencia de un conflicto entre las Hipótesis Evaluadas e indicar la necesidad de mayor evidencia o análisis.
+Si no existen Hipótesis Evaluadas suficientes para satisfacer las reglas de suficiencia diagnóstica de una causa, el componente no emitirá un Diagnóstico afirmativo sobre dicha causa y declarará explícitamente la ausencia de diagnóstico determinable.
+
+10. Invariantes
+Durante toda la ejecución del componente deberán cumplirse de forma estricta las siguientes propiedades:
+* el componente nunca alterará el estado de una hipótesis evaluada; 
+* un diagnóstico nunca se emitirá basándose en corazonadas, suposiciones o reglas no respaldadas por la fase anterior;
+* todo diagnóstico conservará la trazabilidad heredada a través de las Hipótesis Evaluadas hasta las Evidencias y la Información Primaria de origen;
+* la ausencia de evidencias o hipótesis suficientes nunca se transformará en un diagnóstico afirmativo por omisión;
+* el componente nunca generará o sugerirá acciones correctivas, reparaciones o recomendaciones. 
+
+11. Restricciones
+El componente no deberá:
+* reevaluar umbrales térmicos, frecuencias, frame times o métricas de hardware (responsabilidad de SPEC-0002 / SPEC-0006); 
+ * determinar prioridades o alterar la prioridad relativa de los problemas;
+* prescribir soluciones técnicos-operativas (responsabilidad de SPEC-0008); 
+* ocultar la incertidumbre para forzar un diagnóstico conclusivo. 
+
+12. Errores y situaciones excepcionales
+Cuando el conjunto de hipótesis evaluadas contenga inconsistencias severas que impidan una síntesis lógica, el componente registrará una anomalía de diagnóstico.
+La imposibilidad de emitir un diagnóstico preciso no autoriza al componente a seleccionar la causa "más probable" de forma arbitraria. Debe explicitarse la limitación.
+
+13. Propiedades
+El componente de Diagnóstico deberá ser:
+* Sintético: Consolida el conocimiento atomizado en conclusiones de alto nivel.
+* Trazable: Toda afirmación diagnóstica remite a su sustento probatorio. 
+* Determinista: Dadas las mismas hipótesis evaluadas, emitirá idéntico diagnóstico.
+* Honesto: Refleja con fidelidad el grado real de certeza e incertidumbre. 
+
+14. Criterios de validación
+La especificación se considerará cumplida cuando:
+* todo diagnóstico emitido esté justificado por Hipótesis Evaluadas cuyo estado y combinación satisfagan las reglas de suficiencia diagnóstica definidas para dicho diagnóstico; 
+* no existan diagnósticos que contengan sugerencias de solución o mitigación (que pertenecerían a SPEC-0008); 
+* la trazabilidad desde el diagnóstico hasta las Hipótesis Evaluadas y las Evidencias que las sustentan sea completa e ininterrumpida; 
+* el comportamiento ante hipótesis contradictorias o insuficientes sea declarativo y transparente. 
+
+15. Observaciones
+El Diagnóstico representa la cima interpretativa del Modelo de Razonamiento sobre el "qué ocurre". Responde a la pregunta ¿Qué condición o conjunto de condiciones puede determinarse que afecta al sistema y cuál es su explicación técnica conforme a las Evidencias y reglas aplicadas?, dejando la pregunta ¿Qué debemos hacer al respecto? para la fase posterior de Recomendaciones (SPEC-0008). 
+
+16. Documentos relacionados
+* DEC-0002 – Arquitectura del Modelo de Razonamiento.
+* SPEC-0003 – Evidencias.
+* SPEC-0005 – Hipótesis.
+* SPEC-0006 – Evaluación de Hipótesis. 
+* SPEC-0008 – Recomendaciones.
+* SPEC-0009 – Parámetros de Referencia y Configuración del Analizador.
+
+
+
+## ClasificaciÃ³n diagnÃ³stica implementada (21/11/2026)
+
+metrics/diagnosis.py separa las hipÃ³tesis observacionales respaldadas de las diagnÃ³sticas respaldadas. Un resultado observacional respaldado genera OBSERVACION_RESPALDADA cuando no hay hipÃ³tesis diagnÃ³sticas respaldadas; no se presenta como diagnÃ³stico causal. Los lÃ­mites tÃ©rmicos CPU/GPU y las observaciones de carga, memoria y PROCHOT no equivalen a throttling ni causa confirmada. La lista ejecutable de tipos observacionales estÃ¡ en TIPOS_HIPOTESIS_OBSERVACIONALES dentro del mÃ³dulo.

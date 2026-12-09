@@ -1,0 +1,36 @@
+# Entornos virtuales y cachés de Python
+.venv/
+**/.venv/
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Datos locales del equipo, capturas e informes generados
+tools/Hardware_Raw.json
+**/Hardware_Raw.json
+**/Hardware_Raw.json.backup_*
+*.csv
+*.CSV
+**/Informe_Diagnostico_*.txt
+**/Informe_Origen_Datos_*.txt
+*.backup_*
+*.backup*
+*.bak
+.env
+
+# Archivos temporales del sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Artefactos de distribución publicados por separado en Releases
+Hardware_Health_Analyzer_Portable/
+dist/
+*.zip
+*.exe

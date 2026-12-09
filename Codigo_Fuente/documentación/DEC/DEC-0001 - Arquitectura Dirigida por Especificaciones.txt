@@ -1,0 +1,105 @@
+DEC-0001 – Arquitectura Dirigida por Especificaciones
+Estado
+
+Aprobado
+
+Tipo de decisión
+
+Metodología de desarrollo
+
+Finalidad
+
+Establecer el modelo oficial de desarrollo del proyecto.
+
+Problema
+
+En muchos proyectos el desarrollo comienza directamente con la implementación del código, provocando que la arquitectura, la documentación y las decisiones de diseño evolucionen de forma descoordinada.
+
+Este enfoque dificulta la trazabilidad de las decisiones, incrementa la deuda técnica y favorece la aparición de inconsistencias entre la documentación y la implementación.
+
+Era necesario establecer un modelo de desarrollo que garantizase la coherencia entre la arquitectura conceptual y el código que la implementa.
+
+Decisión
+
+El proyecto se desarrollará mediante una Arquitectura Dirigida por Especificaciones.
+
+Toda funcionalidad que modifique la arquitectura, el comportamiento o el conocimiento del sistema deberá ser previamente especificada, documentada y aprobada antes de su implementación.
+
+La documentación constituye la referencia oficial del proyecto y el código deberá implementar las especificaciones aprobadas.
+
+Como principio metodológico, el desarrollo seguirá el siguiente orden:
+
+Especificar.
+Revisar.
+Aprobar.
+Implementar.
+Validar.
+Justificación
+
+Separar el diseño de la implementación permite construir una arquitectura estable, coherente y mantenible.
+
+Este enfoque proporciona:
+
+Coherencia entre la documentación y la implementación.
+Trazabilidad de las decisiones arquitectónicas.
+Reducción de decisiones improvisadas durante el desarrollo.
+Posibilidad de revisar la arquitectura antes de escribir código.
+Mayor facilidad para evolucionar el proyecto de forma controlada.
+Incorporación de nuevos colaboradores sin depender del conocimiento implícito del sistema.
+
+La implementación deja de ser el lugar donde se toman las decisiones arquitectónicas y pasa a ser el medio mediante el cual dichas decisiones se materializan.
+
+Consecuencias
+
+A partir de esta decisión:
+
+La documentación será la referencia oficial del proyecto.
+Ningún cambio que afecte a la arquitectura, al comportamiento o al conocimiento del sistema deberá implementarse sin una especificación previa aprobada.
+Las modificaciones arquitectónicas deberán reflejarse primero en la documentación.
+El código deberá mantenerse alineado con las especificaciones vigentes.
+Las especificaciones describen el comportamiento interno de los componentes definidos por la arquitectura, sin modificar las decisiones arquitectónicas establecidas por los documentos DEC.
+Las decisiones arquitectónicas relevantes deberán registrarse mediante documentos DEC.
+Relación con otros DEC
+
+Este documento desarrolla los principios establecidos en el DEC-0000 – Axiomas del Proyecto desde el punto de vista de la metodología de desarrollo.
+
+Su aplicación condiciona la elaboración y evolución de todos los documentos DEC posteriores.
+
+Documentos afectados
+
+Toda la documentación del proyecto.
+
+Código afectado
+
+Todo el proyecto.
+
+Esta decisión condiciona cualquier implementación presente o futura.
+
+Fecha
+
+20/07/2026
+
+Autor
+
+Proyecto HWiNFO Analyzer
+
+Daniel Jaén y ChatGPT (OpenAI)
+
+Observaciones
+
+La Arquitectura Dirigida por Especificaciones define el proceso de evolución del proyecto, pero no determina la arquitectura funcional de sus componentes.
+
+Las decisiones arquitectónicas específicas del sistema se documentan mediante documentos DEC y el comportamiento interno de los componentes arquitectónicos se describe posteriormente mediante las correspondientes especificaciones.
+
+El modelo de razonamiento constituye una decisión arquitectónica independiente y se desarrolla en el DEC-0002 – Arquitectura del Modelo de Razonamiento.
+
+Terminología Arquitectónica
+
+La arquitectura del sistema utiliza una terminología unívoca.
+
+Como principio arquitectónico:
+
+• Un concepto arquitectónico se identifica mediante un único término oficial.
+• Un término oficial representa un único concepto arquitectónico.
+
+Este principio garantiza la consistencia entre los distintos documentos y componentes del proyecto, evitando ambigüedades, sinonimias e interpretaciones inconsistentes.

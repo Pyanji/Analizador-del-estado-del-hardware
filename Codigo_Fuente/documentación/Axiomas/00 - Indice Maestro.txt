@@ -1,0 +1,250 @@
+00 - Índice Maestro
+
+HWiNFO Analyzer
+
+Propósito del documento
+
+
+
+Este documento constituye el punto de entrada oficial al proyecto HWiNFO Analyzer.
+
+
+
+Su objetivo es proporcionar una visión global de la documentación, explicar cómo está organizada y establecer el orden recomendado de lectura.
+
+
+
+Antes de consultar cualquier documento técnico o revisar el código fuente, se recomienda comenzar por este índice.
+
+
+
+¿Qué es HWiNFO Analyzer?
+
+
+
+HWiNFO Analyzer es un sistema de diagnóstico diseñado para analizar el comportamiento de un ordenador a partir de los datos obtenidos mediante HWiNFO.
+
+
+
+Su finalidad es transformar datos de monitorización en diagnósticos técnicos fundamentados, mediante un proceso estructurado de razonamiento basado en evidencias y relaciones de causa y efecto.
+
+
+
+El proyecto está concebido siguiendo una arquitectura por capas, donde cada componente tiene una responsabilidad claramente definida y documentada.
+
+
+
+Alcance del proyecto
+
+
+
+HWiNFO Analyzer no pretende ser únicamente un visor de métricas ni un generador de informes.
+
+
+
+Su propósito es proporcionar un sistema de diagnóstico técnico capaz de transformar datos de monitorización en conocimiento estructurado mediante un proceso de razonamiento basado en evidencias.
+
+
+
+El proyecto persigue tres objetivos fundamentales:
+
+
+
+Analizar el comportamiento real del sistema.
+
+Explicar las causas del comportamiento observado.
+
+Proponer recomendaciones fundamentadas en el diagnóstico obtenido.
+
+
+
+La arquitectura del proyecto ha sido diseñada para que el conocimiento, el razonamiento y la implementación permanezcan claramente separados, facilitando su evolución, mantenimiento y ampliación.
+
+
+
+Estructura de la documentación
+
+
+
+La documentación del proyecto se organiza en cuatro bloques principales.
+
+
+
+1\. Documentación base
+
+
+
+Describe la filosofía, los principios y la arquitectura general del proyecto.
+
+
+
+Estos documentos permiten comprender el funcionamiento global del sistema antes de estudiar cada uno de sus componentes.
+
+
+
+2\. Componentes de la arquitectura
+
+
+
+Define de forma individual cada uno de los elementos que forman el sistema de diagnóstico.
+
+
+
+Cada documento describe una única responsabilidad dentro de la arquitectura.
+
+
+
+3\. Decisiones de Arquitectura (DEC)
+
+
+
+Recoge todas las decisiones arquitectónicas adoptadas durante el desarrollo del proyecto.
+
+
+
+Cada decisión documenta el problema planteado, la solución adoptada y la justificación de dicha decisión.
+
+
+
+Las DEC constituyen el historial oficial de la evolución arquitectónica del proyecto.
+
+
+
+4\. Documentación de apoyo
+
+
+
+Incluye toda la documentación complementaria necesaria para el mantenimiento y evolución del proyecto, como por ejemplo:
+
+
+
+Glosario.
+
+CHANGELOG.
+
+Guías de uso.
+
+Ejemplos.
+
+Documentación auxiliar.
+
+Orden recomendado de lectura
+
+
+
+Para comprender correctamente el proyecto se recomienda seguir el siguiente orden:
+
+
+
+Índice Maestro.
+
+Filosofía del Proyecto.
+
+Principios Fundamentales.
+
+Arquitectura del Diagnóstico.
+
+Contratos de los Niveles.
+
+Motor de Evidencias.
+
+Motor Causal.
+
+Evaluación de Hipótesis.
+
+Sistema de Recomendaciones.
+
+Priorización.
+
+Validación.
+
+
+
+Las decisiones arquitectónicas (DEC) deberán consultarse siempre que sea necesario comprender el origen o la justificación de una decisión de diseño.
+
+
+
+Organización del proyecto
+
+
+
+Cada documento aborda una única responsabilidad dentro del sistema.
+
+
+
+Se evita deliberadamente la duplicación de información entre documentos.
+
+
+
+Cuando un concepto requiere una explicación detallada, ésta se desarrolla exclusivamente en el documento correspondiente, mientras que el resto de la documentación hace referencia a él.
+
+
+
+Este enfoque facilita el mantenimiento de la documentación, mejora su coherencia y simplifica la evolución del proyecto.
+
+
+
+Evolución del proyecto
+
+
+
+La arquitectura de HWiNFO Analyzer evoluciona de forma incremental.
+
+
+
+Toda nueva funcionalidad deberá integrarse respetando la estructura documental existente.
+
+
+
+Cualquier modificación significativa de la arquitectura deberá documentarse mediante una nueva DEC antes de su implementación.
+
+
+
+Documentación viva
+
+
+
+La documentación forma parte del propio proyecto y debe evolucionar junto con él.
+
+
+
+Los documentos deberán mantenerse sincronizados con la implementación para garantizar que la arquitectura documentada y el comportamiento real del sistema permanezcan alineados.
+
+
+
+La documentación constituye la referencia oficial del diseño del proyecto.
+
+
+
+Convenciones de la documentación
+
+
+
+Toda la documentación del proyecto seguirá las siguientes normas:
+
+
+
+Cada documento tendrá una única responsabilidad.
+
+
+
+Todo concepto deberá definirse antes de ser utilizado.
+
+Las decisiones arquitectónicas deberán registrarse mediante documentos DEC.
+
+La implementación deberá respetar la arquitectura documentada.
+
+Se evitará la duplicación de información entre documentos.
+
+Cada documento deberá centrarse exclusivamente en el propósito para el que fue creado.
+
+
+
+
+
+Principio rector
+
+
+
+Primero comprender. Después estructurar. Finalmente implementar.
+

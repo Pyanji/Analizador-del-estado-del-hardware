@@ -1,0 +1,294 @@
+{
+    "schema_version": 1,
+    "captures": {
+        "BF6.CSV": {
+            "fps": {
+                "column": "Cuadros por segundo Presented (avg) [FPS]",
+                "position": 324,
+                "match": "exact"
+            },
+            "frametime": {
+                "column": "Frame Time Presented (avg) [ms]",
+                "position": 336,
+                "match": "exact"
+            },
+            "frametime_p99": {
+                "column": "Frame Time Presented (99%) [ms]",
+                "position": 337,
+                "match": "exact"
+            },
+            "cpu_usage": {
+                "column": "Uso total de CPU [%]",
+                "position": 56,
+                "match": "exact"
+            },
+            "cpu_busy": {
+                "column": "CPU Busy (avg) [ms]",
+                "position": 344,
+                "match": "exact"
+            },
+            "cpu_wait": {
+                "column": "CPU Wait (avg) [ms]",
+                "position": 345,
+                "match": "exact"
+            },
+            "cpu_thread_usage": {
+                "column": "Uso máximo de CPU / subproceso [%]",
+                "position": 55,
+                "match": "exact"
+            },
+            "gpu_usage": {
+                "column": "Utilización de GPU [%]",
+                "position": 298,
+                "match": "exact"
+            },
+            "gpu_busy": {
+                "column": "GPU Busy (avg) [ms]",
+                "position": 342,
+                "match": "exact"
+            },
+            "gpu_wait": {
+                "column": "GPU Wait (avg) [ms]",
+                "position": 343,
+                "match": "exact"
+            },
+            "cpu_temp": {
+                "column": "CPU Entera [°C]",
+                "position": 94,
+                "match": "exact"
+            },
+            "gpu_temp": {
+                "column": "Temperatura de la GPU [°C]",
+                "position": 271,
+                "match": "exact"
+            },
+            "vrm_temp": {
+                "column": "VRM MOS [°C]",
+                "position": 224,
+                "match": "exact"
+            },
+            "ssd_temp": {
+                "column": "Temperatura del disco [°C]",
+                "position": 245,
+                "match": "exact"
+            },
+            "ram_used": {
+                "column": "Memoria física utilizada [MB]",
+                "position": 5,
+                "match": "exact"
+            },
+            "physical_memory_available": {
+                "column": "Memoria física disponible [MB]",
+                "position": 6,
+                "match": "exact"
+            },
+            "virtual_memory_committed": {
+                "column": "Memoria virtual comprometida [MB]",
+                "position": 2,
+                "match": "exact"
+            },
+            "virtual_memory_available": {
+                "column": "Memoria virtual disponible [MB]",
+                "position": 3,
+                "match": "exact"
+            },
+            "pagefile_usage": {
+                "column": "Uso del archivo de página [%]",
+                "position": 8,
+                "match": "exact"
+            },
+            "vram_used": {
+                "column": "Memoria dedicada D3D GPU [MB]",
+                "position": 315,
+                "match": "exact"
+            },
+            "cpu_clock": {
+                "column": "Relojes núcleo (avg) [MHz]",
+                "position": 19,
+                "match": "exact"
+            },
+            "cpu_effective_clock": {
+                "column": "Reloj efectivo promedio [MHz]",
+                "position": 41,
+                "match": "exact"
+            },
+            "gpu_clock": {
+                "column": "Reloj GPU [MHz]",
+                "position": 295,
+                "match": "exact"
+            },
+            "gpu_effective_clock": {
+                "column": "Reloj GPU (Efectivo) [MHz]",
+                "position": 296,
+                "match": "exact"
+            },
+            "gpu_hotspot_temp": {
+                "column": "Temperatura de punto caliente de GPU [°C]",
+                "position": 274,
+                "match": "exact"
+            },
+            "gpu_thermal_limit_usage": {
+                "column": "Límites térmicos de la GPU (avg) [%]",
+                "position": 311,
+                "match": "exact"
+            },
+            "gpu_hotspot_thermal_limit_usage": {
+                "column": "Límite térmico del hotspot de la GPU [%]",
+                "position": 312,
+                "match": "exact"
+            },
+            "gpu_memory_thermal_limit_usage": {
+                "column": "Límite térmico de memoria de GPU [%]",
+                "position": 313,
+                "match": "exact"
+            }
+        },
+        "A tope.CSV": {
+            "fps": {
+                "column": "Cuadros por segundo Presented (avg) [FPS]",
+                "position": 316,
+                "match": "exact"
+            },
+            "frametime": {
+                "column": "Frame Time Presented (avg) [ms]",
+                "position": 328,
+                "match": "exact"
+            },
+            "frametime_p99": {
+                "column": "Frame Time Presented (99%) [ms]",
+                "position": 329,
+                "match": "exact"
+            },
+            "cpu_usage": {
+                "column": "Uso total de CPU [%]",
+                "position": 56,
+                "match": "exact"
+            },
+            "cpu_busy": {
+                "column": "CPU Busy (avg) [ms]",
+                "position": 336,
+                "match": "exact"
+            },
+            "cpu_wait": {
+                "column": "CPU Wait (avg) [ms]",
+                "position": 337,
+                "match": "exact"
+            },
+            "cpu_thread_usage": {
+                "column": "Uso máximo de CPU / subproceso [%]",
+                "position": 55,
+                "match": "exact"
+            },
+            "gpu_usage": {
+                "column": "Utilización de GPU [%]",
+                "position": 294,
+                "match": "exact"
+            },
+            "gpu_busy": {
+                "column": "GPU Busy (avg) [ms]",
+                "position": 334,
+                "match": "exact"
+            },
+            "gpu_wait": {
+                "column": "GPU Wait (avg) [ms]",
+                "position": 335,
+                "match": "exact"
+            },
+            "cpu_temp": {
+                "column": "CPU Entera [°C]",
+                "position": 94,
+                "match": "exact"
+            },
+            "gpu_temp": {
+                "column": "Temperatura de la GPU [°C]",
+                "position": 262,
+                "match": "exact"
+            },
+            "vrm_temp": {
+                "column": "VRM MOS [°C]",
+                "position": 224,
+                "match": "exact"
+            },
+            "ssd_temp": {
+                "column": "Temperatura del disco [°C]",
+                "position": 246,
+                "match": "exact"
+            },
+            "ssd_read_rate": {
+                "column": "Tasa de lecturas [MB/s]",
+                "position": 258,
+                "match": "exact"
+            },
+            "ram_used": {
+                "column": "Memoria física utilizada [MB]",
+                "position": 5,
+                "match": "exact"
+            },
+            "physical_memory_available": {
+                "column": "Memoria física disponible [MB]",
+                "position": 6,
+                "match": "exact"
+            },
+            "virtual_memory_committed": {
+                "column": "Memoria virtual comprometida [MB]",
+                "position": 2,
+                "match": "exact"
+            },
+            "virtual_memory_available": {
+                "column": "Memoria virtual disponible [MB]",
+                "position": 3,
+                "match": "exact"
+            },
+            "pagefile_usage": {
+                "column": "Uso del archivo de página [%]",
+                "position": 8,
+                "match": "exact"
+            },
+            "vram_used": {
+                "column": "Memoria dedicada D3D GPU [MB]",
+                "position": 311,
+                "match": "exact"
+            },
+            "cpu_clock": {
+                "column": "Relojes núcleo (avg) [MHz]",
+                "position": 19,
+                "match": "exact"
+            },
+            "cpu_effective_clock": {
+                "column": "Reloj efectivo promedio [MHz]",
+                "position": 41,
+                "match": "exact"
+            },
+            "gpu_clock": {
+                "column": "Reloj GPU [MHz]",
+                "position": 291,
+                "match": "exact"
+            },
+            "gpu_effective_clock": {
+                "column": "Reloj GPU (Efectivo) [MHz]",
+                "position": 292,
+                "match": "exact"
+            },
+            "gpu_hotspot_temp": {
+                "column": "Temperatura de punto caliente de GPU [°C]",
+                "position": 265,
+                "match": "exact"
+            },
+            "gpu_thermal_limit_usage": {
+                "column": "Límites térmicos de la GPU (avg) [%]",
+                "position": 307,
+                "match": "exact"
+            },
+            "gpu_hotspot_thermal_limit_usage": {
+                "column": "Límite térmico del hotspot de la GPU [%]",
+                "position": 308,
+                "match": "exact"
+            },
+            "gpu_memory_thermal_limit_usage": {
+                "column": "Límite térmico de memoria de GPU [%]",
+                "position": 309,
+                "match": "exact"
+            }
+        }
+    }
+}

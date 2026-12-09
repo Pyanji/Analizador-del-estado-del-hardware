@@ -1,0 +1,392 @@
+DEC-0002 – Arquitectura del Modelo de Razonamiento
+Estado
+
+En elaboración
+
+Tipo de decisión
+
+Arquitectura de razonamiento
+
+Finalidad
+
+Establecer el modelo oficial de razonamiento utilizado por el sistema para transformar la Información Primaria en conocimiento técnico verificable, trazable y fundamentado.
+
+Decisión
+
+El sistema implementará un Modelo de Razonamiento compuesto por una secuencia de fases con responsabilidades claramente diferenciadas.
+
+El Modelo de Razonamiento comienza con la Información primaria.
+
+Cada fase tendrá una responsabilidad única, consumirá el resultado producido por la fase anterior y generará un nuevo resultado que servirá de entrada para la siguiente.
+
+Ninguna fase podrá asumir responsabilidades propias de otra ni omitir las transformaciones definidas por este modelo.
+
+El modelo oficial estará formado por las siguientes fases:
+
+Fuentes de información del sistema
+        ↓
+1. Información primaria
+        ↓
+2. Identificación Técnica
+        ↓
+3. Información derivada
+        ↓
+4. Evidencias
+        ↓
+5. Generación de hipótesis
+        ↓
+6. Hipótesis
+        ↓
+7. Evaluación de hipótesis
+        ↓
+8. Diagnóstico
+        ↓
+9. Recomendaciones
+
+Justificación
+
+La transformación de la información obtenida de las fuentes de información del sistema en un diagnóstico técnico requiere un proceso de razonamiento explícito, estructurado y trazable.
+
+Definir formalmente dicho proceso permite establecer las responsabilidades de cada fase, garantizar la separación entre la información observada y las conclusiones obtenidas, y asegurar que todo diagnóstico pueda justificarse mediante una cadena de razonamiento verificable.
+
+Este modelo constituye la base arquitectónica sobre la que se implementará el razonamiento del motor y asegura su coherencia con los principios establecidos en el DEC-0000 y con la metodología definida en el DEC-0001.
+
+La incorporación de la fase de Identificación Técnica garantiza que el Modelo de Razonamiento permanezca desacoplado de la representación específica utilizada por las fuentes de información, favoreciendo la reutilización del modelo y preservando la separación de responsabilidades entre identificación y razonamiento.
+
+Modelo oficial de razonamiento
+
+1. Información primaria
+
+Definición
+
+La Información Primaria es el conjunto de información obtenida directamente de las fuentes de información del sistema, sin haber sido interpretada, inferida ni sometida a transformaciones que alteren su significado.
+
+Representa el punto de entrada del Modelo de Razonamiento y constituye la base objetiva sobre la que se desarrollan todas las fases posteriores del modelo.
+
+La Información Primaria conserva el significado, el contexto y la trazabilidad proporcionados por las fuentes de información utilizadas.
+
+Propósito
+
+Proporcionar una representación fiel y objetiva del estado observado del sistema, garantizando que el proceso de razonamiento se inicia exclusivamente a partir de información verificable.
+
+Entradas
+
+Información obtenida directamente de las fuentes de información del sistema.
+
+Salidas
+
+Información primaria disponible para la fase de Identificación Técnica.
+
+Restricciones
+
+La Información primaria:
+
+no contiene inferencias;
+no contiene hipótesis;
+no contiene diagnósticos;
+no contiene recomendaciones;
+conserva su trazabilidad hasta su fuente de origen.
+
+Observaciones
+
+La calidad e integridad de la Información primaria condicionan la calidad del razonamiento posterior.
+
+Las limitaciones existentes en esta fase no pueden corregirse mediante inferencias realizadas en fases posteriores del modelo.
+
+2. Identificación Técnica
+Definición
+
+La Identificación Técnica es la fase en la que el sistema identifica las características técnicas de la Información primaria, determinando qué representa cada elemento, a qué componente pertenece, qué magnitud mide determinando y qué unidad de medida utiliza.
+
+Su finalidad es eliminar cualquier ambigüedad sobre el significado técnico de la información antes de que continúe el proceso de razonamiento, garantizando que el modelo opera sobre información correctamente identificada.
+
+Propósito
+
+Identificar las características técnicas de la Información primaria para que pueda ser utilizada de forma consistente por las fases posteriores del Modelo de Razonamiento.
+
+Entradas
+
+Información primaria.
+
+Salidas
+
+Información técnicamente identificada disponible para la fase de Información derivada.
+
+Restricciones
+
+La Identificación Técnica:
+
+identifica el significado técnico de la información;
+identifica el componente al que pertenece;
+identifica la magnitud representada;
+identifica la unidad de medida;
+no realiza inferencias;
+no genera hipótesis;
+no produce diagnósticos;
+no genera recomendaciones.
+Observaciones
+
+La Identificación Técnica no modifica el estado observado del sistema; únicamente determina el significado técnico de la información utilizada por el Modelo de Razonamiento.
+
+3. Información derivada
+
+Definición
+
+La Información derivada es el conjunto de información obtenida a partir de la Información técnicamente identificada mediante transformaciones, cálculos o relaciones que no alteran su trazabilidad.
+
+La Información derivada amplía el conocimiento disponible sobre el sistema sin introducir interpretaciones, hipótesis, diagnósticos ni recomendaciones.
+
+Propósito
+
+Obtener nueva información objetiva a partir de la Información técnicamente identificada para facilitar las fases posteriores del modelo de razonamiento.
+
+Entradas
+
+Información técnicamente identificada.
+
+Salidas
+
+Información derivada disponible para la fase de Evidencias.
+
+Restricciones
+
+La Información derivada:
+
+procede exclusivamente de la Información técnicamente identificada;
+se obtiene mediante transformaciones objetivas y reproducibles;
+conserva la trazabilidad con respecto a la Información técnicamente identificada;
+no contiene interpretaciones;
+no contiene hipótesis;
+no contiene diagnósticos;
+no contiene recomendaciones.
+Observaciones
+
+Toda Información derivada debe poder reconstruirse a partir de la Información técnicamente identificada mediante el procedimiento utilizado para obtenerla.
+
+4. Evidencias
+
+Definición
+
+Las Evidencias son información objetiva obtenida a partir de la Información derivada, cuya relevancia técnica permite utilizarla como base del proceso de razonamiento.
+
+Propósito
+
+Proporcionar los elementos objetivos sobre los que se fundamenta el razonamiento del sistema.
+
+Entradas
+
+Información derivada.
+
+Salidas
+
+Evidencias disponibles para la fase de Generación de hipótesis y para la Evaluación de hipótesis.
+
+Restricciones
+
+Las Evidencias:
+
+proceden exclusivamente de la Información derivada;
+son objetivas, verificables y trazables;
+no constituyen hipótesis;
+no constituyen diagnósticos;
+no constituyen recomendaciones.
+
+Observaciones
+
+Toda Evidencia debe poder trazarse hasta la Información técnicamente identificada que la sustenta.
+
+5. Generación de hipótesis
+
+Definición
+
+La Generación de hipótesis es la fase en la que el sistema construye posibles explicaciones del comportamiento observado a partir de las Evidencias disponibles.
+
+Las hipótesis generadas representan explicaciones plausibles que deberán ser evaluadas posteriormente.
+
+Propósito
+
+Generar las hipótesis que puedan explicar las Evidencias observadas.
+
+Entradas
+
+Evidencias.
+
+Salidas
+
+Hipótesis disponibles para la fase de Evaluación de hipótesis.
+
+Restricciones
+
+La Generación de hipótesis:
+
+se basa exclusivamente en las Evidencias disponibles;
+no confirma ni descarta hipótesis;
+no produce diagnósticos;
+no produce recomendaciones.
+Observaciones
+
+La generación de una hipótesis no implica que esta sea correcta. Su validez sólo podrá determinarse durante la fase de Evaluación de hipótesis.
+
+6. Hipótesis
+
+Definición
+
+Una Hipótesis es una explicación provisional del comportamiento observado, generada a partir de las Evidencias disponibles.
+
+Representa una posible explicación cuya validez deberá determinarse durante la fase de Evaluación de hipótesis.
+
+Propósito
+
+Representar las posibles explicaciones del comportamiento observado que serán objeto de evaluación.
+
+Entradas
+
+Hipótesis generadas por la fase de Generación de hipótesis.
+
+Salidas
+
+Hipótesis disponibles para la fase de Evaluación de hipótesis.
+
+Restricciones
+
+Las Hipótesis:
+
+se fundamentan exclusivamente en las Evidencias disponibles;
+no constituyen diagnósticos;
+no constituyen recomendaciones;
+no implican que la explicación propuesta sea correcta.
+Observaciones
+
+Una misma Evidencia puede dar lugar a varias Hipótesis, y una Hipótesis puede estar sustentada por varias Evidencias.
+
+7. Evaluación de hipótesis
+
+Definición
+
+La Evaluación de hipótesis es la fase en la que el sistema determina el grado de compatibilidad entre las Evidencias disponibles y cada una de las Hipótesis generadas.
+
+Propósito
+
+Determinar el grado de compatibilidad entre las Evidencias disponibles y las Hipótesis generadas.
+
+Entradas
+Hipótesis.
+Evidencias.
+Salidas
+
+Hipótesis evaluadas disponibles para la fase de Diagnóstico.
+
+Restricciones
+
+La Evaluación de hipótesis:
+
+se basa exclusivamente en las Evidencias disponibles;
+no genera nuevas hipótesis;
+no constituye un diagnóstico;
+no produce recomendaciones.
+Observaciones
+
+8. Diagnóstico
+
+Definición
+
+El Diagnóstico es la conclusión técnica obtenida a partir de las hipótesis evaluadas.
+
+Representa el resultado del proceso de razonamiento y debe estar respaldado por una cadena de razonamiento objetiva, verificable y trazable.
+
+Propósito
+
+Determinar el estado técnico del sistema a partir de las hipótesis evaluadas.
+
+Entradas
+
+Hipótesis evaluadas.
+
+Salidas
+
+Diagnóstico disponible para la fase de Recomendaciones.
+
+Restricciones
+
+El Diagnóstico:
+
+se fundamenta exclusivamente en las hipótesis evaluadas;
+debe ser objetivo, verificable y trazable;
+no contiene recomendaciones.
+Observaciones
+
+Todo Diagnóstico debe poder justificarse mediante la cadena completa de razonamiento definida por este modelo.
+
+9. Recomendaciones
+
+Definición
+
+Las Recomendaciones son las acciones propuestas por el sistema a partir del Diagnóstico para corregir, verificar, optimizar o continuar el proceso de análisis.
+
+Propósito
+
+Proporcionar acciones fundamentadas en el Diagnóstico obtenido.
+
+Entradas
+
+Diagnóstico.
+
+Salidas
+
+Recomendaciones para el usuario.
+
+Restricciones
+
+Las Recomendaciones:
+
+se fundamentan exclusivamente en el Diagnóstico;
+deben ser coherentes con el proceso de razonamiento;
+no incorporan información ajena al modelo de razonamiento.
+Observaciones
+
+Toda Recomendación deberá poder justificarse mediante el Diagnóstico del que procede.
+
+Consecuencias
+
+La adopción de esta arquitectura implica que:
+
+Cada fase del Modelo de Razonamiento mantiene una responsabilidad claramente diferenciada.
+
+El Modelo de Razonamiento no depende de la estructura particular de ninguna fuente de información.
+
+La incorporación de nuevas fuentes de información requiere adaptar los mecanismos de obtención de Información Primaria y, cuando sea necesario, la Identificación Técnica.
+
+La trazabilidad del proceso queda garantizada desde la información primaria original hasta las recomendaciones finales.
+
+Cada fase del Modelo de Razonamiento mantiene una única responsabilidad y una secuencia de ejecución claramente definida.
+
+Relación con otros DEC
+
+Este documento desarrolla la arquitectura del Modelo de Razonamiento del proyecto y complementa los principios establecidos en el DEC-0000 y la metodología definida en el DEC-0001.
+
+Documentos afectados
+
+DEC-0000 – Axiomas del proyecto.
+DEC-0001 – Principios y metodología arquitectónica.
+
+Código afectado
+
+Todo componente que implemente las fases definidas por el Modelo de Razonamiento descrito en este documento.
+
+Fecha
+
+20/07/2026
+
+Motor de Análisis de Hardware
+
+Arquitectura para el análisis, diagnóstico y recomendación basados en la telemetría de hardware.
+
+Autor
+
+Daniel Jaén y ChatGPT (OpenAI)
+
+Observaciones
+
+Este documento constituye la referencia oficial del modelo de razonamiento del proyecto.
+
+Las definiciones formales de cada una de las fases deberán ser coherentes con los axiomas del proyecto y con el resto de decisiones arquitectónicas.
