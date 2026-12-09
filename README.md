@@ -9,6 +9,8 @@ Herramienta experimental y gratuita para leer archivos CSV exportados por HWiNFO
 - Resume información de procesador, tarjeta gráfica, temperaturas y memoria cuando esos datos aparecen en la captura.
 - Registra picos en las mediciones del tiempo de imagen. Un pico medido no significa necesariamente que la persona notara una pausa.
 - Genera informes junto al CSV analizado.
+<img width="615" height="1376" alt="Informe_Diagnostico_FO76" src="https://github.com/user-attachments/assets/e421bf00-fb03-417d-9748-1a488b29b1cc" />
+
 
 El informe describe los datos disponibles; no identifica por sí solo la causa de un problema. Lee el [aviso de uso y privacidad](DISCLAIMER.md) antes de compartir capturas o informes.
 
