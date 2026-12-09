@@ -65,30 +65,33 @@ def build_column_index(columns) -> dict[str, list[dict]]:
 # ==========================================================
 
 RESOLUTION_RULES = {
-
     "cpu_temp": {
         "prefer": [
             "máximo de núcleo",
             "desaceleración térmica del núcleo",
             "núcleos ia de cpu",
+            "core max",
+            "core thermal throttling",
+            "cpu ia cores",
         ],
         "avoid": [
             "pch",
             "pciex16",
             "vrm",
             "sistema",
+            "system1",
         ],
     },
-
     "ssd_temp": {
-
         "prefer": [
             "vida restante",
+            "drive remaining life",
             "drive available spare",
             "escrituras totales del host",
             "lecturas totales del host",
+            "total host writes",
+            "total host reads",
         ],
-
         "avoid": [
             "actividad de lectura",
             "actividad de escritura",
@@ -97,10 +100,15 @@ RESOLUTION_RULES = {
             "tasa de escrituras",
             "leer total",
             "escribe total",
-        ]
-
-    }
-
+            "read activity",
+            "write activity",
+            "total activity",
+            "read rate",
+            "write rate",
+            "read total",
+            "write total",
+        ],
+    },
 }
 
 

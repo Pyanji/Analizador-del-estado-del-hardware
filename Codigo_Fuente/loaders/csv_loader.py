@@ -167,13 +167,15 @@ def _prepare_time_window(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         "muestras_analizadas": 0,
     }
 
-    if "Time" not in df.columns:
-        info["motivo"] = "No existe columna temporal 'Time'."
+    time_col = next((c for c in ("Time", "Hora", "Tiempo") if c in df.columns), None)
+
+    if time_col is None:
+        info["motivo"] = "No existe columna temporal ('Time' / 'Hora')."
         info["muestras_originales"] = len(df)
         info["muestras_analizadas"] = len(df)
         return df, info
 
-    tiempos = pd.to_timedelta(df["Time"], errors="coerce")
+    tiempos = pd.to_timedelta(df[time_col], errors="coerce")
     validos = tiempos.notna()
 
     df = df.loc[validos].copy()
@@ -292,9 +294,10 @@ def load_telemetry(
     # La captura completa se conserva para análisis temporal. El DataFrame
     # recortado continúa siendo la fuente de las estadísticas globales.
     df_completo = df.copy()
+    time_col = next((c for c in ("Time", "Hora", "Tiempo") if c in df_completo.columns), None)
     tiempos_completos = (
-        pd.to_timedelta(df_completo["Time"], errors="coerce").tolist()
-        if "Time" in df_completo.columns
+        pd.to_timedelta(df_completo[time_col], errors="coerce").tolist()
+        if time_col is not None
         else []
     )
 

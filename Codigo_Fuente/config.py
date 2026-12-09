@@ -57,6 +57,9 @@ FABRICANTE_PARAMETROS = {
 # Alias de sensores: única fuente de verdad para SensorResolver.
 COLUMN_ALIASES = {
     "fps": [
+        "framerate presented (avg) [fps]",
+        "framerate displayed (avg) [fps]",
+        "framerate [fps]",
         "cuadros por segundo presented (avg) [fps]",
         "cuadros por segundo displayed (avg) [fps]",
         "cuadros por segundo [fps]",
@@ -94,6 +97,7 @@ COLUMN_ALIASES = {
     ],
     "cpu_thread_usage": [
         "uso máximo de cpu / subproceso [%]",
+        "max cpu/thread usage [%]",
         "maximum cpu/thread usage [%]",
         "maximum cpu usage per thread [%]",
     ],
@@ -165,9 +169,12 @@ COLUMN_ALIASES = {
     ],
     "ssd_read_rate": [
         "tasa de lecturas [mb/s]",
+        "read rate [mb/s]",
     ],
     "ram_used": [
         "ram_used",
+        "physical memory used [mb]",
+        "physical memory used",
         "memoria física utilizada [mb]",
         "memoria física utilizada",
     ],
@@ -177,8 +184,8 @@ COLUMN_ALIASES = {
     ],
     "virtual_memory_committed": [
         "memoria virtual comprometida [mb]",
-        "committed virtual memory [mb]",
         "virtual memory committed [mb]",
+        "committed virtual memory [mb]",
     ],
     "virtual_memory_available": [
         "memoria virtual disponible [mb]",
@@ -191,6 +198,8 @@ COLUMN_ALIASES = {
     ],
     "vram_used": [
         "vram_used",
+        "gpu d3d memory dedicated [mb]",
+        "gpu memory usage [mb]",
         "memoria dedicada d3d gpu [mb]",
         "memoria dedicada d3d gpu",
         "dedicated d3d gpu memory",
@@ -204,6 +213,8 @@ COLUMN_ALIASES = {
         "frecuencia cpu",
     ],
     "cpu_effective_clock": [
+        "average effective clock [mhz]",
+        "core effective clocks (avg) [mhz]",
         "reloj efectivo promedio [mhz]",
         "reloj efectivo promedio",
         "effective clock average [mhz]",
@@ -217,11 +228,14 @@ COLUMN_ALIASES = {
     ],
     "gpu_effective_clock": [
         "reloj gpu (efectivo) [mhz]",
+        "gpu clock (effective) [mhz]",
         "gpu effective clock [mhz]",
         "reloj gpu efectivo",
         "gpu effective clock",
     ],
     "gpu_hotspot_temp": [
+        "gpu hot spot temperature [°c]",
+        "gpu hot spot temperature",
         "temperatura de punto caliente de gpu [°c]",
         "gpu hotspot temperature [°c]",
         "gpu junction temperature [°c]",
@@ -232,21 +246,23 @@ COLUMN_ALIASES = {
     ],
     "gpu_thermal_limit_usage": [
         "límites térmicos de la gpu (avg) [%]",
+        "gpu thermal limits (avg) [%]",
+        "gpu thermal limit (avg) [%]",
         "gpu thermal limit usage [%]",
         "gpu thermal limit",
     ],
     "gpu_hotspot_thermal_limit_usage": [
         "límite térmico del hotspot de la gpu [%]",
+        "gpu hot spot thermal limit [%]",
         "gpu hotspot thermal limit usage [%]",
         "gpu hotspot thermal limit [%]",
     ],
     "gpu_memory_thermal_limit_usage": [
         "límite térmico de memoria de gpu [%]",
-        "gpu memory thermal limit usage [%]",
         "gpu memory thermal limit [%]",
+        "gpu memory thermal limit usage [%]",
     ],
 }
-
 
 ESTADOS_PARAMETRO = {"RESUELTO", "NO_RESUELTO", "NO_APLICABLE"}
 
