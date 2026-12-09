@@ -11,7 +11,8 @@ Qué hace
 El informe describe datos disponibles; no identifica por sí solo la causa de un problema. Lee el aviso de uso y privacidad antes de compartir capturas o informes.
 Compatibilidad de idioma (HWiNFO64 e informes):
 El analizador reconoce automáticamente los nombres de sensores exportados por HWiNFO64 tanto en español como en inglés, sin necesidad de cambiar la configuración de idioma del programa. Además, genera los informes tanto en español (por defecto, --lang es) como en inglés (--lang en o mediante Drag_Here_EN.bat).
-<img width="1350" height="1061" alt="Informe_Diagnostico_Transiciones" src="https://github.com/user-attachments/assets/2cd0b01e-3fcd-4630-b43e-9954bb602ac4" />
+
+<img width="615" height="1301" alt="Diagnostico_Transiciones" src="https://github.com/user-attachments/assets/6d53ab41-1667-484b-8a42-8f75a608ad03" />
 
 Descargar en Windows
 
