@@ -1,5 +1,3 @@
-<img width="1350" height="1061" alt="Informe_Diagnostico_Transiciones" src="https://github.com/user-attachments/assets/2cd0b01e-3fcd-4630-b43e-9954bb602ac4" />
-
 Hardware Health Analyzer
 
 Herramienta experimental y gratuita para leer archivos CSV exportados por HWiNFO y crear un resumen de las mediciones del equipo durante una sesión de juego.
