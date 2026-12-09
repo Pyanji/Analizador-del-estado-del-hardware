@@ -1,4 +1,3 @@
-<img width="1350" height="1091" alt="Informe_Diagnostico" src="https://github.com/user-attachments/assets/74f29094-b67e-4ac1-ad36-c0fa44198c2c" />
 # Hardware Health Analyzer
 
 Herramienta experimental y gratuita para leer archivos CSV exportados por HWiNFO y crear un resumen de las mediciones del equipo durante una sesión de juego.
@@ -10,6 +9,8 @@ Herramienta experimental y gratuita para leer archivos CSV exportados por HWiNFO
 - Genera informes junto al CSV analizado.
 
 El informe describe datos disponibles; no identifica por sí solo la causa de un problema. Lee el [aviso de uso y privacidad](DISCLAIMER.md) antes de compartir capturas o informes.
+
+<img width="1350" height="1091" alt="Informe_Diagnostico" src="https://github.com/user-attachments/assets/74f29094-b67e-4ac1-ad36-c0fa44198c2c" />
 
 ## Descargar en Windows
 
