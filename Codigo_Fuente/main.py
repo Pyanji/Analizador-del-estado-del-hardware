@@ -1,3 +1,4 @@
+import argparse
 import json
 import subprocess
 import sys
@@ -7,6 +8,12 @@ from pathlib import Path
 
 from config import cargar_y_resolver_hardware
 from loaders.csv_loader import load_telemetry
+from localization import (
+    DEFAULT_LANGUAGE,
+    SUPPORTED_LANGUAGES,
+    normalize_language,
+    tr,
+)
 from metrics.statistics import calcular_estadisticas
 from metrics.workload import determinar_workload
 from metrics.evidence import extraer_evidencias
@@ -182,8 +189,9 @@ def cargar_hardware(telemetry=None):
     return cargar_y_resolver_hardware(hardware_path, telemetry)
 
 
-def analyze_file(file_path: Path):
+def analyze_file(file_path: Path, language: str = DEFAULT_LANGUAGE):
     """Analiza una captura HWiNFO y produce los resultados del análisis."""
+    lang = normalize_language(language)
     data = load_telemetry(file_path)
     hardware = cargar_hardware(data)
     stats = calcular_estadisticas(data)
@@ -223,7 +231,7 @@ def analyze_file(file_path: Path):
         evaluacion,
         reglas_no_evaluables_cobertura,
     )
-    recomendaciones = generar_recomendaciones(diagnostico)
+    recomendaciones = generar_recomendaciones(diagnostico, language=lang)
 
     return {
         "hardware": hardware,
@@ -241,89 +249,113 @@ def analyze_file(file_path: Path):
     }
 
 
+def _parse_args(argv):
+    parser = argparse.ArgumentParser(
+        prog="main.py",
+        add_help=True,
+    )
+    parser.add_argument(
+        "--lang",
+        choices=SUPPORTED_LANGUAGES,
+        default=DEFAULT_LANGUAGE,
+        help="Report language: es (default) or en.",
+    )
+    parser.add_argument(
+        "csv_files",
+        nargs="*",
+        help="Path(s) to HWiNFO CSV file(s).",
+    )
+    return parser.parse_args(argv)
+
+
 def main():
-    if len(sys.argv) < 2:
-        print("[!] Uso: main.py <CSV_HWiNFO>")
+    args = _parse_args(sys.argv[1:])
+    lang = normalize_language(args.lang)
+
+    if not args.csv_files:
+        print(tr("cli.usage", lang))
         try:
-            input("\nPresiona Intro para cerrar...")
+            input(tr("cli.press_enter", lang))
         except (EOFError, KeyboardInterrupt):
             pass
         return
 
-    file_path = Path(sys.argv[1])
+    for raw_path in args.csv_files:
+        file_path = Path(raw_path)
 
-    try:
-        print(f"[*] Analizando telemetría de: {file_path.name}")
-        resultado = analyze_file(file_path)
+        try:
+            print(tr("cli.analyzing", lang, name=file_path.name))
+            resultado = analyze_file(file_path, language=lang)
 
-        hardware = resultado["hardware"]
-
-        print(
-            f"[*] Hardware: "
-            f"{hardware.get('estado', 'NO DISPONIBLE')}"
-        )
-
-        for nombre, parametro in hardware.get(
-            "parametros",
-            {},
-        ).items():
-            valor = parametro.get("value")
-            unidad = parametro.get("unit", "")
-            valor_mostrado = valor if valor is not None else "NO DISPONIBLE"
+            hardware = resultado["hardware"]
 
             print(
-                f"    {nombre}: "
-                f"{parametro.get('status', 'NO_DISPONIBLE')} -> "
-                f"{valor_mostrado} {unidad}"
+                tr(
+                    "cli.hardware_status",
+                    lang,
+                    status=hardware.get("estado", tr("label.not_available", lang)),
+                )
             )
 
-        output_txt = (
-            file_path.parent
-            / f"Informe_Diagnostico_{file_path.stem}.txt"
-        )
-        output_origen = (
-            file_path.parent
-            / f"Informe_Origen_Datos_{file_path.stem}.txt"
-        )
+            for nombre, parametro in hardware.get(
+                "parametros",
+                {},
+            ).items():
+                valor = parametro.get("value")
+                unidad = parametro.get("unit", "")
+                valor_mostrado = (
+                    valor if valor is not None else tr("label.not_available", lang)
+                )
 
-        generate_text_report(
-            resultado["data"],
-            resultado["stats"],
-            resultado["diagnostico"],
-            output_txt,
-            hardware=resultado["hardware"],
-            workload=resultado["workload"],
-            eventos_temporales=resultado["eventos_temporales"],
-            clasificaciones_r0011=resultado[
-                "clasificaciones_r0011"
-            ],
-            recomendaciones=resultado["recomendaciones"],
-            source_filename=file_path.name,
-        )
+                print(
+                    f"    {nombre}: "
+                    f"{parametro.get('status', 'NO_DISPONIBLE')} -> "
+                    f"{valor_mostrado} {unidad}"
+                )
 
-        generate_provenance_report(
-            resultado["data"],
-            resultado["hardware"],
-            output_origen,
-            source_filename=file_path.name,
-        )
+            output_txt = (
+                file_path.parent
+                / f"{tr('file.summary_prefix', lang)}{file_path.stem}.txt"
+            )
+            output_origen = (
+                file_path.parent
+                / f"{tr('file.provenance_prefix', lang)}{file_path.stem}.txt"
+            )
 
-        print(f"[+] Informe de análisis escrito en: {output_txt}")
-        print(
-            "[+] Informe de origen y trazabilidad escrito en: "
-            f"{output_origen}"
-        )
-        print("[+] Procesamiento completado.")
+            generate_text_report(
+                resultado["data"],
+                resultado["stats"],
+                resultado["diagnostico"],
+                output_txt,
+                hardware=resultado["hardware"],
+                workload=resultado["workload"],
+                eventos_temporales=resultado["eventos_temporales"],
+                clasificaciones_r0011=resultado["clasificaciones_r0011"],
+                recomendaciones=resultado["recomendaciones"],
+                source_filename=file_path.name,
+                language=lang,
+            )
 
-    except Exception as error:
-        print(f"[!] Ocurrió un error al procesar el archivo: {error}")
-        traceback.print_exc()
+            generate_provenance_report(
+                resultado["data"],
+                resultado["hardware"],
+                output_origen,
+                source_filename=file_path.name,
+                language=lang,
+            )
+
+            print(tr("cli.report_written", lang, path=output_txt))
+            print(tr("cli.provenance_written", lang, path=output_origen))
+            print(tr("cli.completed", lang))
+
+        except Exception as error:
+            print(tr("cli.error", lang, error=error))
+            traceback.print_exc()
 
     try:
-        input("\nPresiona Intro para cerrar...")
+        input(tr("cli.press_enter", lang))
     except (EOFError, KeyboardInterrupt):
         pass
-
 
 if __name__ == "__main__":
     main()

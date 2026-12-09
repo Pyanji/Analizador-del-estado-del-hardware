@@ -6,6 +6,8 @@ No carga telemetría ni vuelve a evaluar hipótesis.
 La priorización pertenece a una fase posterior.
 """
 
+from localization import DEFAULT_LANGUAGE, tr
+
 
 def _hipotesis_respaldada(diagnostico, tipo_hipotesis, id_regla=None):
     hipotesis_evaluadas = diagnostico.get("hipotesis_evaluadas", {})
@@ -70,15 +72,15 @@ def _hipotesis_diagnostica_respaldada(
     return False
 
 
-def _recomendaciones_fps(diagnostico):
+def _recomendaciones_fps(diagnostico, language=DEFAULT_LANGUAGE):
     return []
 
 
-def _recomendaciones_frametime(diagnostico):
+def _recomendaciones_frametime(diagnostico, language=DEFAULT_LANGUAGE):
     return []
 
 
-def _recomendaciones_gpu(diagnostico):
+def _recomendaciones_gpu(diagnostico, language=DEFAULT_LANGUAGE):
     if not _hipotesis_respaldada(
         diagnostico,
         "LIMITE_TERMICO_GPU_ALCANZADO",
@@ -93,16 +95,12 @@ def _recomendaciones_gpu(diagnostico):
                 "id_regla": "R-0003",
                 "tipo_hipotesis": "LIMITE_TERMICO_GPU_ALCANZADO",
             },
-            "texto": (
-                "Comprueba que los ventiladores de la GPU giren y que sus "
-                "rejillas de ventilación no estén obstruidas. Repite la prueba "
-                "y comprueba si vuelve a alcanzar temperaturas límite."
-            ),
+            "texto": tr("rec.REC-GPU-001", language),
         }
     ]
 
 
-def _recomendaciones_cpu(diagnostico):
+def _recomendaciones_cpu(diagnostico, language=DEFAULT_LANGUAGE):
     if not _hipotesis_respaldada(
         diagnostico,
         "LIMITE_TERMICO_CPU_ALCANZADO",
@@ -115,15 +113,9 @@ def _recomendaciones_cpu(diagnostico):
         "CPU_TJUNCTION_PROCHOT_COINCIDENTES_OBSERVADOS",
         id_regla="R-0012",
     )
-    texto = (
-        "Comprueba que el ventilador del procesador funcione y que el "
-        "disipador y las rejillas no estén obstruidos. Repite la prueba "
-        "y comprueba si vuelve a alcanzar temperaturas límite."
-    )
+    texto = tr("rec.REC-CPU-001", language)
     if coinciden_tjunction_prochot:
-        texto += (
-            " También se registró una señal de protección del procesador."
-        )
+        texto += tr("rec.REC-CPU-001.prochot_suffix", language)
 
     return [
         {
@@ -137,7 +129,7 @@ def _recomendaciones_cpu(diagnostico):
     ]
 
 
-def _recomendaciones_ram(diagnostico):
+def _recomendaciones_ram(diagnostico, language=DEFAULT_LANGUAGE):
     if not _hipotesis_respaldada(
         diagnostico,
         "PRESION_FISICA_RAM_SOSTENIDA_OBSERVADA",
@@ -150,16 +142,12 @@ def _recomendaciones_ram(diagnostico):
             "activada_por": {
                 "tipo_hipotesis": "PRESION_FISICA_RAM_SOSTENIDA_OBSERVADA",
             },
-            "texto": (
-                "Cierra programas que no necesites y repite una sesión "
-                "comparable. Comprueba si aumenta la memoria RAM disponible "
-                "y si disminuyen los tirones."
-            ),
+            "texto": tr("rec.REC-RAM-001", language),
         }
     ]
 
 
-def _recomendaciones_vram(diagnostico):
+def _recomendaciones_vram(diagnostico, language=DEFAULT_LANGUAGE):
     pressure = _hipotesis_respaldada(
         diagnostico,
         "PRESION_CAPACIDAD_VRAM",
@@ -180,14 +168,7 @@ def _recomendaciones_vram(diagnostico):
                     "id_regla": "R-0010",
                     "tipo_hipotesis": "PICO_VRAM_CERCANO_CAPACIDAD_OBSERVADO",
                 },
-                "texto": (
-                    "Si notas tirones, prueba bajar un nivel la calidad de "
-                    "las texturas y repite una sesión comparable. Compara los "
-                    "tirones y el uso de VRAM; el pico observado no demuestra "
-                "que ambos estén relacionados. Si continúan, prueba bajar "
-                "un nivel las sombras o la distancia de dibujado, cambiando "
-                "una sola opción cada vez."
-                ),
+                "texto": tr("rec.REC-VRAM-002", language),
             }
         ]
 
@@ -198,19 +179,12 @@ def _recomendaciones_vram(diagnostico):
                 "id_regla": "R-0001",
                 "tipo_hipotesis": "PRESION_CAPACIDAD_VRAM",
             },
-            "texto": (
-                "Reduce un nivel la calidad de las texturas y repite una "
-                "sesión comparable. Compara si bajan el uso de VRAM y los "
-                "tirones; este cambio ayuda a comprobar una posible relación, "
-                "pero no prueba por sí solo la causa. Si persisten, prueba "
-                "bajar un nivel las sombras o la distancia de dibujado, una "
-                "opción cada vez."
-            ),
+            "texto": tr("rec.REC-VRAM-001", language),
         }
     ]
 
 
-def _recomendaciones_sistema(diagnostico):
+def _recomendaciones_sistema(diagnostico, language=DEFAULT_LANGUAGE):
     if not _hipotesis_respaldada(
         diagnostico,
         "MARGEN_COMPROMISO_MEMORIA_BAJO_OBSERVADO",
@@ -225,20 +199,12 @@ def _recomendaciones_sistema(diagnostico):
                 "id_regla": "R-0008",
                 "tipo_hipotesis": "MARGEN_COMPROMISO_MEMORIA_BAJO_OBSERVADO",
             },
-            "texto": (
-                "Revisa en el Administrador de tareas qué procesos elevan "
-                "la memoria comprometida y compara la RAM física disponible "
-                "en el punto de mayor compromiso. Si ambas señales se "
-                "mantienen reducidas, registra fallos de página duros por "
-                "segundo y correlaciónalos en el tiempo. Un pico de compromiso "
-                "no demuestra por sí solo paginación activa ni presión física; "
-                "no ajustes el archivo de paginación solo por su porcentaje."
-            ),
+            "texto": tr("rec.REC-SYSTEM-001", language),
         }
     ]
 
 
-def generar_recomendaciones(diagnostico):
+def generar_recomendaciones(diagnostico, language=DEFAULT_LANGUAGE):
     """
     Genera recomendaciones para las hipótesis respaldadas que tengan
     una regla de recomendación implementada.
@@ -247,11 +213,11 @@ def generar_recomendaciones(diagnostico):
         raise TypeError("El diagnóstico debe ser un diccionario.")
 
     return {
-        "fps": _recomendaciones_fps(diagnostico),
-        "frametime": _recomendaciones_frametime(diagnostico),
-        "gpu": _recomendaciones_gpu(diagnostico),
-        "cpu": _recomendaciones_cpu(diagnostico),
-        "ram": _recomendaciones_ram(diagnostico),
-        "vram": _recomendaciones_vram(diagnostico),
-        "sistema": _recomendaciones_sistema(diagnostico),
+        "fps": _recomendaciones_fps(diagnostico, language),
+        "frametime": _recomendaciones_frametime(diagnostico, language),
+        "gpu": _recomendaciones_gpu(diagnostico, language),
+        "cpu": _recomendaciones_cpu(diagnostico, language),
+        "ram": _recomendaciones_ram(diagnostico, language),
+        "vram": _recomendaciones_vram(diagnostico, language),
+        "sistema": _recomendaciones_sistema(diagnostico, language),
     }
