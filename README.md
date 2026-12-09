@@ -9,8 +9,10 @@ Herramienta experimental y gratuita para leer archivos CSV exportados por HWiNFO
 - Genera informes junto al CSV analizado.
 
 El informe describe datos disponibles; no identifica por sí solo la causa de un problema. Lee el [aviso de uso y privacidad](DISCLAIMER.md) antes de compartir capturas o informes.
- **Requisito importante (Idioma de HWiNFO64):** 
-> Esta versión (`v1.0.0`) reconoce únicamente los nombres de sensores exportados por **HWiNFO64 configurado en español**. Si utilizas HWiNFO64 en inglés u otro idioma, cámbialo a español en *Settings > General > Language* antes de grabar el registro CSV.
+
+> **Compatibilidad de idioma (HWiNFO64):** 
+> A partir de la versión `v1.1.0`, el analizador reconoce automáticamente los nombres de sensores exportados por **HWiNFO64 tanto en español como en inglés**, sin necesidad de cambiar la configuración de idioma del programa.
+
 
 <img width="1350" height="1091" alt="Informe_Diagnostico" src="https://github.com/user-attachments/assets/74f29094-b67e-4ac1-ad36-c0fa44198c2c" />
 
